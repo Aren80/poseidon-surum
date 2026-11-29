@@ -16,7 +16,7 @@ header{position:sticky;top:0;z-index:5;background:#05141df2;border-bottom:1px so
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav a{padding:23px 13px 20px;color:var(--s);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:var(--v)}
 .dugme{display:inline-block;font:600 16px "Segoe UI",system-ui;padding:14px 24px;border-radius:7px;border:1px solid #2d6474;background:#0a222ecc;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}.dugme:hover{border-color:var(--v)}.dugme.ana{background:var(--v);border-color:var(--v);color:#03212a}.dugme.ana:hover{background:#8aeaf6}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
-header .dugme{padding:10px 18px;font-size:15px}.dugmeler{display:flex;gap:12px;flex-wrap:wrap}
+header .dugme{padding:10px 18px;font-size:15px}.havale{display:block;margin-top:10px;font-size:14px;color:var(--s);text-decoration:underline}.havale:hover{color:var(--v)}.dugmeler{display:flex;gap:12px;flex-wrap:wrap}
 .sayfa{padding:56px 0 72px}.js .sayfa{display:none}.js .sayfa.acik{display:block}
 #ana{padding:0}.giris{background:linear-gradient(90deg,#05141d 8%,#05141dcc 42%,#05141d66),linear-gradient(#0000 55%,#05141d),url(img/deniz.jpg) 100% 0/190%}.giris .kap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;align-items:center;padding-top:74px;padding-bottom:80px}
 h1{font:300 clamp(46px,6vw,78px)/1 var(--b);letter-spacing:-.02em;margin:0 0 18px;color:#fff}h1 b{display:block;font-weight:600;color:var(--v);font-size:.42em;letter-spacing:0;margin-bottom:12px}.giris p{font-size:18px;max-width:46ch;margin:0 0 28px;color:#cfe2e6}.giris p.not{font-size:14px;margin:18px 0 0;color:var(--s)}
@@ -55,7 +55,7 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
 </head>
 <body>
 <header><div class="kap"><a class="logo" href="#ana" data-sekme="ana">Poseidon <small>v1.57</small></a>
-<nav aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#ozellikler" data-sekme="ozellikler">Özellikler</a><a href="#goruntuler" data-sekme="goruntuler">Görüntüler</a><a href="#fiyatlar" data-sekme="fiyatlar">Fiyatlar</a><a href="#nasil" data-sekme="nasil">Nasıl alınır</a><a href="#sss" data-sekme="sss">SSS</a></nav><a class="dugme ana telegram" href="#">Satın al</a></div></header>
+<nav aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#ozellikler" data-sekme="ozellikler">Özellikler</a><a href="#goruntuler" data-sekme="goruntuler">Görüntüler</a><a href="#fiyatlar" data-sekme="fiyatlar">Fiyatlar</a><a href="#nasil" data-sekme="nasil">Nasıl alınır</a><a href="#sss" data-sekme="sss">SSS</a></nav><a class="dugme ana shopier" href="#">Satın al</a></div></header>
 <main>
 <section class="sayfa" id="ana">
   <div class="giris"><div class="kap"><div><h1><b>Metin2 balık botu</b>Poseidon</h1>
@@ -92,7 +92,7 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
           <div class="tutar">1.500<small> TL</small></div>
           <div class="gun">30 gün</div>
           <div class="indirim">500 TL indirim</div><br>
-          <a class="dugme telegram" href="#">Satın al</a>
+          <a class="dugme shopier" href="#">Kartla satın al</a><a class="havale telegram" href="#">Havale / EFT için Telegram</a>
         </div>
         <div class="kart paket one">
           <span class="rozet">En çok tercih edilen</span>
@@ -101,7 +101,7 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
           <div class="tutar">4.000<small> TL</small></div>
           <div class="gun">90 gün · ayda yalnızca ~1.333 TL</div>
           <div class="indirim">1.500 TL indirim</div><br>
-          <a class="dugme ana telegram" href="#">Satın al</a>
+          <a class="dugme ana shopier" href="#">Kartla satın al</a><a class="havale telegram" href="#">Havale / EFT için Telegram</a>
         </div>
         <div class="kart paket">
           <div class="sure">Sınırsız</div>
@@ -109,10 +109,11 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
           <div class="tutar">6.000<small> TL</small></div>
           <div class="gun">Süresiz · tek seferlik ödeme · 1 bilgisayar</div>
           <div class="indirim altin">Bir kere öde, hep kullan</div><br>
-          <a class="dugme telegram" href="#">Satın al</a>
+          <a class="dugme shopier" href="#">Kartla satın al</a><a class="havale telegram" href="#">Havale / EFT için Telegram</a>
         </div>
       </div>
       <p class="pc-not">Aylık ve 3 aylık pakette <b>1 key en fazla 6 bilgisayarda</b> çalışır. Sınırsız paket <b>1 bilgisayar</b> içindir. Daha fazla bilgisayar için ikinci bir lisans alınması gerekir.</p>
+      <p class="pc-not">Fiyatlar havale / EFT içindir. Kartla ödeme <a class="destek shopier" href="#">Shopier</a> üzerinden yapılır ve ödeme kuruluşunun hizmet bedeli eklenir: Aylık 1.620 TL · 3 aylık 4.310 TL · Sınırsız 6.500 TL. Taksit yapılabilir.</p>
     <h2 id="firsatlar">Fırsatlar</h2>
       
       <p class="alt">Önce dene, sonra arkadaşlarını getir, kazan.</p>
@@ -133,11 +134,11 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
     </div></section>
 <section class="sayfa" id="nasil"><div class="kap">
       <h2>Nasıl satın alınır?</h2>
-      <p class="alt">Dört adımda başlarsınız.</p>
+      <p class="alt">Kartla ya da havale / EFT ile alabilirsiniz.</p>
       <div class="adimlar">
-        <div class="kart adim"><h3>Telegram'dan yazın</h3><p>İstediğiniz paketi söyleyin; ödeme bilgilerini size özelden iletiriz.</p></div>
-        <div class="kart adim"><h3>Havale / EFT yapın</h3><p>Açıklamaya yalnızca Telegram kullanıcı adınızı yazın, dekontu gönderin.</p></div>
-        <div class="kart adim"><h3>Key'iniz gelsin</h3><p>Ödeme görülünce key'iniz Telegram'dan gönderilir.</p></div>
+        <div class="kart adim"><h3>Kartla ödeyin</h3><p><a class="destek shopier" href="#">Shopier dükkanımızdan</a> paketi seçip kartla ödeyin; taksit yapılabilir.</p></div>
+        <div class="kart adim"><h3>ya da havale / EFT</h3><p><a class="destek telegram" href="#">Telegram'dan yazın</a>, ödeme bilgilerini iletelim. Açıklamaya Telegram kullanıcı adınızı yazın, dekontu gönderin.</p></div>
+        <div class="kart adim"><h3>Key'iniz gelsin</h3><p>Ödemeden sonra Telegram'dan sipariş numaranızla ya da dekontla yazın; key'iniz hemen gönderilir.</p></div>
         <div class="kart adim"><h3>İndirip başlayın</h3><p><a href="https://github.com/Aren80/poseidon-surum/releases/download/platform-stable-v1.60.2/Poseidon-Kurulum-1.60.2.zip">Poseidon kurulum paketini</a> (~60 MB) indirin, bir klasöre çıkarın, Poseidon klasöründeki Poseidon.exe'yi açın. İlk açılışta en son sürüm kendiliğinden kurulur; sonra key'i girin. Klasörde yalnızca Poseidon.exe görünür; botu her zaman onunla açın.</p></div>
       </div>
     </div></section>
@@ -176,6 +177,13 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
 <script>
   // Telegram kullanıcı adınızı yalnızca burada değiştirin (başında @ olmadan).
   const TELEGRAM = "PoseidonBalik";
+  // Shopier dükkanı (kartla ödeme).
+  const SHOPIER = "https://www.shopier.com/Poseidonbalik";
+  document.querySelectorAll("a.shopier").forEach(a => {
+    a.href = SHOPIER;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
   document.querySelectorAll("a.telegram").forEach(a => {
     a.href = "https://t.me/" + TELEGRAM;
     a.target = "_blank";

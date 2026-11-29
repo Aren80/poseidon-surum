@@ -51,11 +51,34 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
   .oyun .sure i { display: block; height: 100%; width: 100%; background: linear-gradient(#f6e15a, #c9a92a); transform-origin: left; }
           background: rgba(10,16,24,.92); border: 1px solid var(--yesil); color: var(--yesil); padding: 10px 18px;
           border-radius: 12px; font-weight: 800; white-space: nowrap; pointer-events: none; }
-.oyun-yan{min-width:0}</style>
+.oyun-yan{min-width:0}
+/* Efektler: kart ışığı, düğme parlaması, fiyat sayacı, telefonda alttan menü */
+.paket{transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.paket::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),#54dcee22,transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.paket:hover{border-color:var(--v);box-shadow:0 12px 34px -14px #54dcee66;transform:translateY(-4px)}
+.paket:hover::before{opacity:1}
+.paket .rozet{z-index:1}
+.tutar{font-variant-numeric:tabular-nums}
+.dugme{position:relative;overflow:hidden}
+.dugme::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff4d,transparent);transform:skewX(-20deg);pointer-events:none}
+.dugme:hover::after{left:120%;transition:left .6s ease}
+.efekt .paket.gizli{opacity:0;transform:translateY(24px)}
+.efekt .paket.gel{transition:opacity .6s ease,transform .6s ease,border-color .25s,box-shadow .25s}
+.menu-btn{display:none;background:none;border:1px solid var(--c);color:var(--m);border-radius:7px;width:42px;height:38px;font-size:20px;line-height:1;cursor:pointer}
+.cekmece{position:fixed;left:0;right:0;bottom:0;background:var(--y);border-top:1px solid var(--c);border-radius:16px 16px 0 0;padding:10px 22px 28px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:30;visibility:hidden}
+.cekmece.acik{transform:none;visibility:visible}
+.cekmece .tutamac{width:44px;height:5px;border-radius:3px;background:var(--c);margin:4px auto 12px}
+.cekmece a{display:block;color:var(--m);text-decoration:none;padding:13px 4px;border-bottom:1px solid #19425099;font-size:17px;font-weight:600}
+.cekmece a[aria-current]{color:var(--v)}
+.perde{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .3s;z-index:29}
+.perde.acik{opacity:1;pointer-events:auto}
+@media(max-width:720px){.js nav{display:none}.js .menu-btn{display:block}}
+@media(prefers-reduced-motion:reduce){.paket,.paket.gel,.cekmece,.dugme:hover::after{transition:none}.paket:hover{transform:none}}
+</style>
 </head>
 <body>
 <header><div class="kap"><a class="logo" href="#ana" data-sekme="ana">Poseidon <small>v1.57</small></a>
-<nav aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#ozellikler" data-sekme="ozellikler">Özellikler</a><a href="#goruntuler" data-sekme="goruntuler">Görüntüler</a><a href="#fiyatlar" data-sekme="fiyatlar">Fiyatlar</a><a href="#nasil" data-sekme="nasil">Nasıl alınır</a><a href="#sss" data-sekme="sss">SSS</a></nav><a class="dugme ana shopier" href="#">Satın al</a></div></header>
+<nav aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#ozellikler" data-sekme="ozellikler">Özellikler</a><a href="#goruntuler" data-sekme="goruntuler">Görüntüler</a><a href="#fiyatlar" data-sekme="fiyatlar">Fiyatlar</a><a href="#nasil" data-sekme="nasil">Nasıl alınır</a><a href="#sss" data-sekme="sss">SSS</a></nav><a class="dugme ana shopier" href="#">Satın al</a><button class="menu-btn" type="button" aria-label="Menü" aria-expanded="false">☰</button></div></header>
 <main>
 <section class="sayfa" id="ana">
   <div class="giris"><div class="kap"><div><h1><b>Metin2 balık botu</b>Poseidon</h1>
@@ -172,6 +195,66 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
       if (hedef === sayfa) scrollTo(0, 0); else hedef.scrollIntoView();
     };
     addEventListener("hashchange", ac); ac();
+  })();
+
+  // Efektler: fiyat kartları kayarak gelir ve fiyatlar sayarak yerine oturur; kart ışığı fareyi izler;
+  // telefonda menü alttan açılır.
+  (() => {
+    const az = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const kartlar = [...document.querySelectorAll(".paket")];
+    const tutarlar = kartlar.map(k => {
+      const d = k.querySelector(".tutar");
+      const n = d && [...d.childNodes].find(c => c.nodeType === 3 && /\d/.test(c.nodeValue));
+      return n ? { n, hedef: +n.nodeValue.replace(/\D/g, ""), yazi: n.nodeValue } : null;
+    });
+    const say = s => {
+      const t0 = performance.now();
+      (function adim(t) {
+        const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+        s.n.nodeValue = p < 1 ? Math.round(s.hedef * e).toLocaleString("tr-TR") : s.yazi;
+        if (p < 1) requestAnimationFrame(adim);
+      })(t0);
+    };
+    const kutu = document.querySelector(".fiyatlar");
+    if (!az && kutu && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("efekt");
+      kartlar.forEach(k => k.classList.add("gizli"));
+      new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (!e.isIntersecting) { kartlar.forEach(k => k.classList.add("gizli")); return; }
+          kartlar.forEach((k, i) => setTimeout(() => {
+            k.classList.add("gel"); k.classList.remove("gizli");
+            if (tutarlar[i]) say(tutarlar[i]);
+          }, 100 + i * 140));
+        });
+      }, { threshold: 0.2 }).observe(kutu);
+    }
+    kartlar.forEach(k => k.addEventListener("pointermove", e => {
+      const r = k.getBoundingClientRect();
+      k.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      k.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }));
+
+    const dugme = document.querySelector(".menu-btn");
+    if (!dugme) return;
+    const perde = document.createElement("div"); perde.className = "perde";
+    const cek = document.createElement("div"); cek.className = "cekmece";
+    cek.setAttribute("role", "dialog"); cek.setAttribute("aria-label", "Menü");
+    cek.innerHTML = '<div class="tutamac"></div>';
+    document.querySelectorAll("nav a").forEach(a => cek.appendChild(a.cloneNode(true)));
+    document.body.append(perde, cek);
+    const ac = v => {
+      cek.classList.toggle("acik", v); perde.classList.toggle("acik", v);
+      dugme.setAttribute("aria-expanded", v);
+      if (v) cek.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", location.hash.slice(1) === a.dataset.sekme));
+    };
+    dugme.onclick = () => ac(true);
+    perde.onclick = () => ac(false);
+    cek.addEventListener("click", e => { if (e.target.closest("a")) ac(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape") ac(false); });
+    let y0 = null;
+    cek.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+    cek.addEventListener("touchmove", e => { if (y0 !== null && e.touches[0].clientY - y0 > 60) { ac(false); y0 = null; } }, { passive: true });
   })();
 </script>
 <script>

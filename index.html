@@ -371,5 +371,17 @@ footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-siz
     yaz();
   })();
 </script>
+<script>
+// Başlıktaki sürüm: sabit "poseidon-guncel" kaydındaki paket adından okunur (poseidon-X.Y.Z.zip).
+fetch("https://api.github.com/repos/Aren80/poseidon-surum/releases/tags/poseidon-guncel")
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    var m = null;
+    (d && d.assets || []).some(function (a) { return (m = /^poseidon-(\d+(?:\.\d+)+)\.zip$/.exec(a.name)); });
+    var el = document.querySelector(".logo small");
+    if (m && el) el.textContent = "v" + m[1];
+  })
+  .catch(function () {});
+</script>
 </body>
 </html>

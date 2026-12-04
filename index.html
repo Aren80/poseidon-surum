@@ -376,6 +376,59 @@
   .ans .help a{color:var(--gold);font-weight:700}
   .legal{position:absolute;left:7vw;right:7vw;bottom:70px;font-size:11.5px;color:var(--mute);max-width:80em}
 
+  /* OKEY:BAŞLA */
+  /* ================= OKEY ÇÖZÜCÜ ================= */
+  header nav button{white-space:nowrap}
+  @media (max-width:1280px) and (min-width:901px){header{gap:20px;padding:0 28px}header nav{gap:2px}header nav button{font-size:12.5px;padding:8px 8px}.dl-btn{margin:0 6px 0 8px;padding:10px 14px}.buy{padding:11px 16px}}
+  @media (max-width:1060px) and (min-width:901px){.logo small{display:none}header nav button{padding:8px 6px}.dl-btn{padding:10px 12px}}
+  @media (max-width:980px) and (min-width:901px){.logo{font-size:0;gap:0}}
+  #okey .ok{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4vw;align-items:center}
+  #okey h2{font-size:clamp(30px,3.6vw,56px)}
+  #okey .lead{font-size:16px;margin-top:12px}
+  .ok-rec{margin-top:22px;padding:18px 22px;border-radius:22px;background:linear-gradient(180deg,#0a2331,#051720);border:1px solid var(--edge)}
+  .ok-lab{font:500 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  .ok-act{font:900 clamp(17px,1.6vw,24px)/1.2 var(--disp);text-transform:uppercase;margin:8px 0 4px}
+  .ok-act.play{color:var(--gold);text-shadow:0 0 30px var(--gold-glow)}
+  .ok-prob b{font:900 clamp(28px,2.8vw,44px)/1 var(--disp);font-variant-numeric:tabular-nums;color:var(--gold);text-shadow:0 0 30px var(--gold-glow)}
+  .ok-prob span{font-size:13px;color:var(--dim);margin-left:8px}
+  .ok-note{font-size:13px;color:var(--dim);margin-top:6px}
+  .ok-bar{height:3px;border-radius:2px;background:#ffffff14;overflow:hidden;margin-top:10px}
+  .ok-bar i{display:block;height:100%;width:0;background:var(--gold);box-shadow:0 0 10px var(--gold);transition:width .3s}
+  .ok-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .ok-btns button{font:700 14px var(--ui);padding:11px 20px;border-radius:99px;border:1px solid #ffffff26;transition:border-color .2s,color .2s}
+  .ok-btns button:hover{border-color:var(--gold);color:var(--gold)}
+  .ok-btns .ok-do{color:#000;border:0;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 8px 30px var(--gold-glow)}
+  .ok-btns .ok-do:hover{color:#000}
+  .ok-btns button:disabled{opacity:.35;pointer-events:none}
+  .ok-alts{list-style:none;margin-top:12px;max-height:112px;overflow:auto;border-top:1px solid #ffffff12}
+  .ok-alts li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #ffffff12;font-size:13.5px;color:var(--dim)}
+  .ok-alts .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok-alts button{font:600 12.5px var(--ui);padding:5px 10px;border-radius:99px;border:1px solid #ffffff20;color:var(--text)}
+  .ok-alts button:hover{border-color:var(--gold);color:var(--gold)}
+  .ok-board{padding:clamp(14px,1.6vw,24px);border-radius:26px;background:radial-gradient(120% 80% at 50% 0%,#12313f,#051720 70%);
+    border:1px solid #f4b94240;box-shadow:0 0 0 1px #ffffff08 inset,0 40px 120px #000,0 0 90px #f4b94214}
+  .ok-stats{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .ok-stats div{flex:1;padding:10px 16px;border-radius:14px;background:#ffffff06;border:1px solid #ffffff12;min-width:96px}
+  .ok-stats small{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .ok-stats b{display:block;font:900 26px/1.15 var(--disp);font-variant-numeric:tabular-nums}
+  .ok-stats .g b{color:var(--gold);text-shadow:0 0 24px var(--gold-glow)}
+  .ok-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.7vw,10px);margin-bottom:clamp(6px,.8vw,12px)}
+  .ok-cd{aspect-ratio:3/4;max-height:15vh;width:100%;justify-self:center;border-radius:10px;font:900 clamp(16px,1.7vw,26px)/1 var(--disp);color:#fff;position:relative;
+    background:linear-gradient(160deg,#ffffff59,#ffffff00 45%),var(--c);box-shadow:0 4px 0 #0006,inset 0 0 0 2px #ffffff55;
+    transition:transform .15s,opacity .15s,box-shadow .15s;text-shadow:0 1px 3px #0008}
+  .ok-cd.u{opacity:.3;transform:scale(.92)}
+  .ok-cd.g{opacity:.1;transform:scale(.86)}
+  .ok-cd.g::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:3px solid #fff;transform:rotate(-35deg)}
+  .ok-cd.h{transform:translateY(-4px)}
+  .ok-cd.rec{box-shadow:0 0 0 3px var(--gold),0 0 26px 6px #f4b942aa;transform:translateY(-7px)}
+  .ok-cd:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .ok-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:4px}
+  .ok-legend i{display:inline-block;width:10px;height:14px;border-radius:3px;background:#eef4f6;vertical-align:-2px;margin-right:6px}
+  @media (max-height:860px) and (min-width:901px){#okey .lead{display:none}.ok-alts{max-height:84px}}
+  @media (max-width:900px), (max-height:620px){#okey .ok{grid-template-columns:1fr;gap:18px}#okey .ok > div:first-child{display:contents}
+    .ok-board{order:1}.ok-rec{order:2;margin-top:0}.ok-alts{max-height:none}.ok-cd{max-height:none;border-radius:7px}
+    .ok-stats div{min-width:0;padding:8px 10px}.ok-stats b{font-size:20px}.ok-stats small{font-size:9.5px;letter-spacing:.08em}}
+  /* OKEY:BİT */
   /* ================= ALT KONTROL ================= */
   .hud{position:fixed;left:44px;right:44px;bottom:26px;z-index:20;display:flex;align-items:center;gap:20px;pointer-events:none}
   .hud > *{pointer-events:auto}
@@ -446,9 +499,10 @@
     <button data-go="3">Görüntüler</button>
     <button data-go="4">Video</button>
     <button data-go="5">Dene</button>
-    <button data-go="6">Fiyatlar</button>
-    <button data-go="7">Nasıl alınır</button>
-    <button data-go="8">SSS</button>
+    <button data-go="6">Okey</button>
+    <button data-go="7">Fiyatlar</button>
+    <button data-go="8">Nasıl alınır</button>
+    <button data-go="9">SSS</button>
   </nav>
   <button class="dl-btn" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir</button>
   <a class="buy" href="https://www.shopier.com/Poseidonbalik">Satın al</a>
@@ -676,9 +730,45 @@
     </div>
   </section>
 
+  <!-- OKEY:BAŞLA -->
+  <!-- ================= OKEY ÇÖZÜCÜ ================= -->
+  <section class="panel" id="okey">
+    <div class="bgnum">07</div>
+    <div class="ok">
+      <div>
+        <div class="eyebrow rv">Okey çözücü · Yılbaşı etkinliği</div>
+        <h2 class="rv">Okey'de<br><em>400 puan.</em></h2>
+        <p class="lead rv">Oyunda açtığın kartlara dokun; çözücü en iyi hamleyi ve Altın sandık şansını söylesin. Ücretsiz.</p>
+        <div class="ok-rec rv d2" aria-live="polite">
+          <div class="ok-lab" id="ok-lab">Durum</div>
+          <div class="ok-act" id="ok-act">Elindeki 5 kartı seç</div>
+          <div class="ok-prob" id="ok-pbox" hidden><b id="ok-prob">–</b><span id="ok-probl">400+ olasılığı</span></div>
+          <div class="ok-note" id="ok-note">Sağdaki masada elindeki kartlara dokun.</div>
+          <div class="ok-bar" id="ok-bar" hidden><i id="ok-bari"></i></div>
+          <div class="ok-btns">
+            <button class="ok-do" id="ok-do" disabled>Yaptım</button>
+            <button id="ok-undo">Geri al</button>
+            <button id="ok-new">Yeni oyun</button>
+          </div>
+          <ul class="ok-alts" id="ok-alts" data-scroll></ul>
+        </div>
+      </div>
+      <div class="ok-board rv d1">
+        <div class="ok-stats">
+          <div><small>Puan</small><b id="ok-score">0</b></div>
+          <div class="g"><small id="ok-needl">400 için kalan</small><b id="ok-need">400</b></div>
+          <div><small>Destede</small><b id="ok-deck">24</b></div>
+        </div>
+        <div id="ok-rows"></div>
+        <div class="ok-legend"><span><i></i>Elinde</span><span><i style="opacity:.3"></i>Destede</span><span><i style="opacity:.1"></i>Gitti</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OKEY:BİT -->
   <!-- ================= 6 · FİYATLAR ================= -->
   <section class="panel" id="fiyatlar">
-    <div class="bgnum">07</div>
+    <div class="bgnum">08</div>
     <div class="eyebrow rv">Fiyatlar · kısa süreliğine kampanya</div>
     <h2 class="rv">Paketini <em>seç.</em></h2>
     <div class="plans">
@@ -717,7 +807,7 @@
 
   <!-- ================= 7 · NASIL ================= -->
   <section class="panel" id="nasil">
-    <div class="bgnum">08</div>
+    <div class="bgnum">09</div>
     <div class="eyebrow rv">Nasıl alınır</div>
     <h2 class="rv">Dört adımda<br><em>balıkta.</em></h2>
     <div class="how">
@@ -734,7 +824,7 @@
 
   <!-- ================= 8 · SSS ================= -->
   <section class="panel" id="sss">
-    <div class="bgnum">09</div>
+    <div class="bgnum">10</div>
     <div class="eyebrow rv">SSS</div>
     <h2 class="rv">Aklına <em>takılan.</em></h2>
     <div class="faq rv d2">
@@ -1082,5 +1172,332 @@ fetch("https://api.github.com/repos/Aren80/poseidon-surum/releases/tags/poseidon
   })
   .catch(function () {});
 </script>
+<!-- OKEY-JS:BAŞLA -->
+<script id="okey-engine">
+// Metin2 Okey (Yılbaşı) çözücü motoru.
+// Kart i: renk = i>>3 (0 sarı, 1 mavi, 2 kırmızı), sayı = (i&7)+1. Kümeler 24 bitlik maske.
+// Puanlar 10'luk birimde tutulur (5 = 50 puan).
+(function (root) {
+  'use strict';
+
+  const N_CARDS = 24, HAND = 5;
+  const color = i => i >> 3, num = i => (i & 7) + 1;
+  const card = (c, n) => c * 8 + n - 1;
+  const bit = i => 1 << i;
+
+  function popcount(x) { let c = 0; while (x) { x &= x - 1; c++; } return c; }
+  function bitsOf(x) { const r = []; while (x) { const b = x & -x; r.push(31 - Math.clz32(b)); x ^= b; } return r; }
+
+  // Üçlünün değeri (10'luk birim), geçersizse 0.
+  function tripleValue(a, b, c) {
+    const ns = [num(a), num(b), num(c)].sort((x, y) => x - y);
+    if (ns[0] === ns[1] && ns[1] === ns[2]) return ns[0] + 1;               // aynı sayı: (n+1)*10
+    if (ns[1] === ns[0] + 1 && ns[2] === ns[1] + 1) {
+      const same = color(a) === color(b) && color(b) === color(c);
+      return same ? 4 + ns[0] : ns[0];                                       // aynı renk: 40+10s, karışık: 10s
+    }
+    return 0;
+  }
+
+  // Tüm geçerli üçlüler.
+  const TRIPLES = [];
+  for (let a = 0; a < N_CARDS; a++) for (let b = a + 1; b < N_CARDS; b++) for (let c = b + 1; c < N_CARDS; c++) {
+    const v = tripleValue(a, b, c);
+    if (v) TRIPLES.push({ mask: bit(a) | bit(b) | bit(c), val: v, cards: [a, b, c] });
+  }
+  const TRIPLES_OF = Array.from({ length: N_CARDS }, () => []);
+  for (const t of TRIPLES) for (const c of t.cards) TRIPLES_OF[c].push(t);
+
+  const handTriples = H => TRIPLES.filter(t => (t.mask & H) === t.mask);
+
+  // ---------- Kesin çözücü: P(kalan ihtiyaç karşılanır), en iyi oyunla ----------
+  // H: eldeki kartlar, U: görülmemiş (destede) kartlar, need: gereken puan (10'luk birim).
+  let memo = new Map();
+  function clearMemo() { memo = new Map(); evMemo = new Map(); }
+
+  function upperBound(rem) {
+    let best = 0;
+    for (const t of TRIPLES) if ((t.mask & rem) === t.mask && t.val > best) best = t.val;
+    return Math.floor(popcount(rem) / 3) * best;
+  }
+
+  function forEachSubset(arr, k, fn) {
+    const n = arr.length, idx = [];
+    (function rec(start, acc) {
+      if (idx.length === k) { fn(acc); return; }
+      for (let i = start; i <= n - (k - idx.length); i++) { idx.push(i); rec(i + 1, acc | bit(arr[i])); idx.pop(); }
+    })(0, 0);
+  }
+
+  // Bir aksiyon sonrası (yeni el H2, U) çekiş beklentisi.
+  function afterDraw(H2, U, need) {
+    const d = Math.min(HAND - popcount(H2), popcount(U));
+    if (d === 0) return solve(H2, U, need);
+    let sum = 0, cnt = 0;
+    forEachSubset(bitsOf(U), d, S => { sum += solve(H2 | S, U & ~S, need); cnt++; });
+    return sum / cnt;
+  }
+
+  function solve(H, U, need) {
+    if (need <= 0) return 1;
+    const rem = H | U;
+    if (upperBound(rem) < need) return 0;
+    const key = U * 16777216 + H;
+    let arr = memo.get(key);
+    if (arr && arr[need] >= 0) return arr[need];
+    let best = 0;
+    for (const t of TRIPLES) {
+      if ((t.mask & H) !== t.mask) continue;
+      const v = t.val >= need ? 1 : afterDraw(H & ~t.mask, U, need - t.val);
+      if (v > best) best = v;
+      if (best === 1) break;
+    }
+    if (U && best < 1) for (const c of bitsOf(H)) {
+      const v = afterDraw(H & ~bit(c), U, need);
+      if (v > best) best = v;
+    }
+    if (!arr) { arr = new Float32Array(64).fill(-1); memo.set(key, arr); }
+    arr[need] = best;
+    return best;
+  }
+
+  // Beklenen ek puan (en iyi oyunla) — hedef olasılıkları eşitken ikinci ölçüt.
+  let evMemo = new Map();
+  function evAfterDraw(H2, U) {
+    const d = Math.min(HAND - popcount(H2), popcount(U));
+    if (d === 0) return solveEV(H2, U);
+    let sum = 0, cnt = 0;
+    forEachSubset(bitsOf(U), d, S => { sum += solveEV(H2 | S, U & ~S); cnt++; });
+    return sum / cnt;
+  }
+  function solveEV(H, U) {
+    const key = U * 16777216 + H;
+    const m = evMemo.get(key);
+    if (m !== undefined) return m;
+    let best = 0;
+    for (const t of TRIPLES) if ((t.mask & H) === t.mask) best = Math.max(best, t.val + evAfterDraw(H & ~t.mask, U));
+    if (U) for (const c of bitsOf(H)) best = Math.max(best, evAfterDraw(H & ~bit(c), U));
+    evMemo.set(key, best);
+    return best;
+  }
+
+  // Kesin aksiyon değerleri (oyun sonuna yakın kullanılır).
+  function exactActions(H, U, need) {
+    return legalActions(H, U).map(a => ({ ...a, p: a.type === 'play'
+      ? (a.val >= need ? 1 : afterDraw(H & ~a.mask, U, need - a.val))
+      : afterDraw(H & ~a.mask, U, need),
+      ev: a.val + evAfterDraw(H & ~a.mask, U) }));
+  }
+
+  function legalActions(H, U) {
+    const acts = handTriples(H).map(t => ({ type: 'play', mask: t.mask, val: t.val, cards: t.cards }));
+    if (U) for (const c of bitsOf(H)) acts.push({ type: 'discard', mask: bit(c), val: 0, cards: [c] });
+    return acts;
+  }
+
+  // ---------- Sezgisel politika (rollout'larda kullanılır) ----------
+  const P = { g1: 0.7, g2: 0.5 };   // 1 ve 2 eksik kartlı üçlülerin ağırlığı
+
+  function cardScore(c, H, rem) {
+    let best = 0;
+    for (const t of TRIPLES_OF[c]) {
+      if ((t.mask & rem) !== t.mask) continue;
+      const miss = popcount(t.mask & ~H);
+      const s = t.val * (miss === 0 ? 1 : miss === 1 ? P.g1 : P.g2);
+      if (s > best) best = s;
+    }
+    return best;
+  }
+
+  // Elde tamamlanmış ama daha iyisine yükseltilebilecek üçlü mü?
+  function upgradable(t, H, rem) {
+    for (const c of t.cards) for (const t2 of TRIPLES_OF[c]) {
+      if (t2 === t || (t2.mask & rem) !== t2.mask) continue;
+      if (popcount(t2.mask & t.mask) === 2 && t2.val * P.g1 > t.val) return true;
+    }
+    return false;
+  }
+
+  // Döner: {type:'play'|'discard'|'end', mask, val}
+  function heuristicAction(H, U) {
+    const rem = H | U, ts = handTriples(H);
+    let bestT = null;
+    for (const t of ts) if ((!U || !upgradable(t, H, rem)) && (!bestT || t.val > bestT.val)) bestT = t;
+    if (bestT) return { type: 'play', mask: bestT.mask, val: bestT.val };
+    if (!U) return { type: 'end' };
+    let minC = -1, minS = Infinity;
+    for (const c of bitsOf(H)) {
+      const s = cardScore(c, H, rem) + num(c) * 1e-3;
+      if (s < minS) { minS = s; minC = c; }
+    }
+    // Atılacak kart tamamlanmış bir üçlünün parçasıysa, o üçlüyü oyna.
+    const inT = ts.filter(t => t.mask & bit(minC));
+    if (inT.length) { const t = inT.reduce((a, b) => (b.val > a.val ? b : a)); return { type: 'play', mask: t.mask, val: t.val }; }
+    return { type: 'discard', mask: bit(minC), val: 0 };
+  }
+
+  // ---------- Simülasyon ----------
+  function shuffle(a, rnd) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function mulberry32(seed) { return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  // deck: U'nun karıştırılmış sırası. H'yi 5'e tamamlar.
+  function refill(state) {
+    while (popcount(state.H) < HAND && state.di < state.deck.length) {
+      const c = state.deck[state.di++]; state.H |= bit(c); state.U &= ~bit(c);
+    }
+  }
+
+  // Rollout: aksiyonu uygula, sezgiselle oyna; kalan kart <= exactN olunca kesin değeri döndür.
+  // Hedef olasılığını döndürür; kazanılan beklenen puanı rolloutPts'e yazar (eşitlikte ikinci ölçüt).
+  let rolloutPts = 0;
+  function rollout(H, U, need, action, deck, exactN) {
+    const s = { H: H & ~action.mask, U, deck, di: 0 };
+    need -= action.val; let pts = action.val;
+    for (;;) {
+      refill(s);
+      if (popcount(s.H | s.U) <= exactN) { rolloutPts = pts + solveEV(s.H, s.U); return need <= 0 ? 1 : solve(s.H, s.U, need); }
+      const a = heuristicAction(s.H, s.U);
+      if (a.type === 'end') { rolloutPts = pts; return need <= 0 ? 1 : 0; }
+      s.H &= ~a.mask; need -= a.val; pts += a.val;
+    }
+  }
+
+  // Tam oyun simülasyonu (puan döndürür). decide(H,U,need) -> aksiyon.
+  function playGame(decide, rnd, target = 40) {
+    const s = { H: 0, U: (1 << N_CARDS) - 1, deck: shuffle([...Array(N_CARDS).keys()], rnd), di: 0 };
+    let score = 0;
+    for (;;) {
+      refill(s);
+      const a = decide(s.H, s.U, target - score);
+      if (!a || a.type === 'end') return score;
+      s.H &= ~a.mask; score += a.val;
+    }
+  }
+
+  // Simülasyon gürültüsü içinde eşit olanlarda (fark < %0,5 ve < 5 puan) puanı hemen alan hamle öne geçer.
+  const byNoisy = (a, b) => (Math.abs(b.p - a.p) > 0.005 ? b.p - a.p : Math.abs(b.ev - a.ev) > 0.5 ? b.ev - a.ev : b.val - a.val);
+
+  // ---------- Öneri ----------
+  // Kalan kart <= exactTop ise kesin; değilse ortak rastgele sayılarla rollout.
+  function recommend(H, U, need, opts = {}) {
+    const { rollouts = 2000, exactTop = 11, exactN = 9, rnd = Math.random } = opts;
+    const acts = legalActions(H, U);
+    if (!acts.length) return [];
+    if (need <= 0) return acts.map(a => ({ ...a, p: 1, n: 0, exact: true }));
+    if (popcount(H | U) <= exactTop) return exactActions(H, U, need).map(a => ({ ...a, exact: true, n: 0 })).sort((a, b) => b.p - a.p || b.ev - a.ev || b.val - a.val);
+    const sums = acts.map(() => 0), sq = acts.map(() => 0), evs = acts.map(() => 0), ub = bitsOf(U);
+    for (let r = 0; r < rollouts; r++) {
+      const deck = shuffle(ub.slice(), rnd);
+      acts.forEach((a, i) => { const v = rollout(H, U, need, a, deck, exactN); sums[i] += v; sq[i] += v * v; evs[i] += rolloutPts; });
+    }
+    return acts.map((a, i) => {
+      const p = sums[i] / rollouts, varr = Math.max(0, sq[i] / rollouts - p * p);
+      return { ...a, p, ev: evs[i] / rollouts, se: Math.sqrt(varr / rollouts), n: rollouts, exact: false };
+    }).sort(byNoisy);
+  }
+
+  const api = { N_CARDS, HAND, color, num, card, bit, popcount, bitsOf, tripleValue, TRIPLES, handTriples,
+    solve, solveEV, clearMemo, legalActions, exactActions, heuristicAction, rollout, recommend, byNoisy, playGame, mulberry32, shuffle, P,
+    memoSize: () => memo.size };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Okey = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+{
+const O = Okey, COL = ['Sarı', 'Mavi', 'Kırmızı'], CV = ['#f0b429', '#2f80d8', '#e04848'];
+const $ = id => document.getElementById('ok-' + id);
+let st, score, hist, job = 0, recs = null, curTiers = [400];
+const KEY = 'okey-cozucu-v1';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ st, score, hist })); } catch (e) {} };
+const reset = () => { st = Array(24).fill(0); score = 0; hist = []; };
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.st && d.st.length === 24) { ({ st, score, hist } = d); return; } } catch (e) {} reset(); }
+const snap = () => hist.push(JSON.stringify({ st, score }));
+const mask = v => st.reduce((m, s, i) => (s === v ? m | O.bit(i) : m), 0);
+const name = c => `${COL[O.color(c)]} ${O.num(c)}`;
+// Hedef sırası: 400 olasılığı %1'in altındaysa 300'e düşer; o da yoksa en yüksek ortalama puan.
+const tiers = () => (score < 300 ? [400, 300] : score < 400 ? [400] : score < 500 ? [500] : [score + 10]);
+const last = a => a.length - 1;
+const pct = p => '%' + (p * 100).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const ev = a => 'ort. +' + Math.round(a.ev * 10);
+const actText = a => (a.type === 'play' ? `Oyna: ${a.cards.map(name).join(' · ')} (+${a.val * 10})` : `At: ${name(a.cards[0])}`);
+
+$('rows').innerHTML = [0, 1, 2].map(c => `<div class="ok-row">${[...Array(8).keys()].map(n => {
+  const i = c * 8 + n; return `<button class="ok-cd" id="ok-c${i}" style="--c:${CV[c]}" aria-label="${COL[c]} ${n + 1}">${n + 1}</button>`; }).join('')}</div>`).join('');
+
+const worker = new Worker(URL.createObjectURL(new Blob([document.getElementById('okey-engine').textContent, `
+onmessage = e => {
+  const { H, U, needs, id } = e.data; Okey.clearMemo(); self.cur = id;
+  const last = needs.length - 1, MIN = 0.01;
+  if (Okey.popcount(H | U) <= 13) {
+    let r, ti = 0;
+    for (; ti <= last; ti++) { r = Okey.recommend(H, U, needs[ti], { exactTop: 13 }); if (!r.length || r[0].p >= MIN || ti === last) break; }
+    postMessage({ id, recs: r, done: 1, frac: 1, ti }); return;
+  }
+  let sum = null, n = 0, ti = 0, t0 = Date.now();
+  const step = () => {
+    if (self.cur !== id) return;
+    const r = Okey.recommend(H, U, needs[ti], { rollouts: 150, exactTop: 13, exactN: 9 });
+    if (!sum) sum = r.map(a => ({ ...a, s: 0, q: 0, e: 0 }));
+    for (const a of r) { const b = sum.find(x => x.mask === a.mask && x.type === a.type); b.e += a.ev * a.n; b.s += a.p * a.n; b.q += (a.se * a.se * a.n + a.p * a.p) * a.n; }
+    n += 150;
+    const out = sum.map(b => { const p = b.s / n; return { ...b, p, n, ev: b.e / n, se: Math.sqrt(Math.max(0, b.q / n - p * p) / n) }; }).sort(Okey.byNoisy);
+    if (n >= 600 && out[0].p < MIN && ti < last) { ti++; sum = null; n = 0; t0 = Date.now(); setTimeout(step, 0); return; }
+    const frac = Math.min(1, Math.max(n / 3000, (Date.now() - t0) / 8000)), done = frac >= 1 ? 1 : 0;
+    postMessage({ id, recs: out, done, frac, ti });
+    if (!done) setTimeout(step, 0);
+  };
+  setTimeout(step, 0);
+};`], { type: 'text/javascript' })));
+worker.onmessage = e => { if (e.data.id !== job) return; recs = e.data.recs; showRecs(e.data.done, e.data.frac, e.data.ti); };
+
+function render() {
+  const H = mask(1), U = mask(0), nH = O.popcount(H), nU = O.popcount(U), want = Math.min(5, nH + nU);
+  curTiers = tiers(); const t = curTiers[0];
+  $('score').textContent = score; $('need').textContent = Math.max(0, t - score); $('needl').textContent = `${t} için kalan`; $('deck').textContent = nU;
+  st.forEach((s, i) => { $('c' + i).className = 'ok-cd ' + 'uhg'[s]; });
+  recs = null; job++; $('alts').innerHTML = ''; $('do').disabled = true; $('bar').hidden = true; $('pbox').hidden = true;
+  $('undo').disabled = !hist.length; $('act').className = 'ok-act';
+  if (nH + nU === 0 || (nU === 0 && !O.handTriples(H).length)) {
+    $('lab').textContent = 'Oyun bitti'; $('act').textContent = `${score} puan`; $('act').className = 'ok-act play';
+    $('note').textContent = score >= 400 ? 'Altın sandık!' : score >= 300 ? 'Gümüş sandık.' : 'Bronz sandık.'; return;
+  }
+  if (nH < want) {
+    $('lab').textContent = 'Durum'; $('act').textContent = `Elindeki kartları seç (${nH}/${want})`;
+    $('note').textContent = nH ? 'Desteden çektiğin yeni kartlara dokun.' : 'Sağdaki masada elindeki kartlara dokun.'; return;
+  }
+  $('lab').textContent = 'Hesaplanıyor…'; $('act').textContent = '…'; $('note').textContent = '';
+  worker.postMessage({ H, U, needs: curTiers.map(x => (x - score) / 10), id: job });
+}
+
+function showRecs(done, frac, ti) {
+  if (!recs || !recs.length) return;
+  const tg = curTiers[ti], evMode = ti === last(curTiers) && recs[0].p < 0.01, show = a => (evMode ? ev(a) : pct(a.p));
+  const b = recs[0], close = recs[1] && !b.exact && b.p - recs[1].p < 2 * Math.hypot(b.se, recs[1].se);
+  $('lab').textContent = done ? 'En iyi hamle' : 'En iyi hamle · hesaplanıyor…';
+  $('act').textContent = actText(b); $('act').className = 'ok-act' + (b.type === 'play' ? ' play' : '');
+  $('pbox').hidden = false; $('prob').textContent = show(b); $('probl').textContent = evMode ? 'ortalama ek puan' : `${tg}+ olasılığı`;
+  $('note').textContent = (evMode ? `${curTiers[last(curTiers)]} olasılığı %1'in altında; en yüksek puan hedefleniyor. ` : ti > 0 ? `${curTiers[0]} olasılığı %1'in altında; hedef ${tg}+. ` : '')
+    + (b.exact ? 'Kesin hesap' : `${b.n.toLocaleString('tr-TR')} simülasyon`) + ` · bu hamleyle ortalama ${Math.round(b.ev * 10)} puan daha` + (close ? ' · ikinci seçenek neredeyse eşit' : '');
+  $('bar').hidden = !!b.exact; $('bari').style.width = frac * 100 + '%';
+  $('do').disabled = false;
+  st.forEach((s, i) => $('c' + i).classList.toggle('rec', !!(b.mask & O.bit(i))));
+  $('alts').innerHTML = recs.slice(1).map((a, k) => `<li><span>${actText(a)}</span><span class="p">${show(a)}${!evMode ? ' · ' + ev(a) : ''}</span><button data-k="${k + 1}">Bunu yaptım</button></li>`).join('');
+}
+
+function apply(a) { snap(); a.cards.forEach(c => (st[c] = 2)); score += a.val * 10; save(); render(); }
+
+$('rows').addEventListener('click', e => {
+  const el = e.target.closest('.ok-cd'); if (!el) return; const i = +el.id.slice(4);
+  if (st[i] === 0 && O.popcount(mask(1)) >= 5) return;
+  snap(); st[i] = st[i] === 0 ? 1 : 0; save(); render();
+});
+$('alts').addEventListener('click', e => { const k = e.target.dataset.k; if (k && recs) apply(recs[+k]); });
+$('do').addEventListener('click', () => recs && apply(recs[0]));
+$('undo').addEventListener('click', () => { if (!hist.length) return; ({ st, score } = JSON.parse(hist.pop())); save(); render(); });
+$('new').addEventListener('click', () => { reset(); save(); render(); });
+load(); render();
+}
+</script>
+<!-- OKEY-JS:BİT -->
 </body>
 </html>

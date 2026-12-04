@@ -1,385 +1,1084 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poseidon — Metin2 Balık Botu</title>
-<meta name="description" content="Poseidon: Metin2 için otomatik balık tutma botu. Yem, minigame, pişirme, filtre, mola ve Telegram ile uzaktan kontrol.">
+<meta name="description" content="Poseidon: Metin2 TR için balık, enerji parçası ve kostüm efsun botu. Oyunun belleğine dokunmaz; ekrana bakıp fare ve klavye ile çalışır.">
 <link rel="icon" href="favicon.ico">
-<script>document.documentElement.className = "js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--z:#05141d;--y:#0a222e;--c:#194250;--m:#e6f3f5;--s:#9dbcc4;--v:#54dcee;--a:#f0c468;--vurgu:#f0c468;--kirmizi:#ff8a8f;--yesil:#5fe0a5;--yesil-koyu:#0d3d42;--soluk:#9dbcc4;--kenar:#194250;--kart:#0a222e;--metin:#e6f3f5;--b:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;background:var(--z);color:var(--m);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-a{color:var(--v)}img{display:block;max-width:100%;height:auto}.kap{max-width:1160px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:5;background:#05141df2;border-bottom:1px solid var(--c)}header .kap{display:flex;align-items:center;gap:28px;min-height:70px}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--a);font:600 25px var(--b)}.logo small{font:400 13px "Segoe UI";color:var(--s)}
-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav a{padding:23px 13px 20px;color:var(--s);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:var(--v)}
-.dugme{display:inline-block;font:600 16px "Segoe UI",system-ui;padding:14px 24px;border-radius:7px;border:1px solid #2d6474;background:#0a222ecc;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}.dugme:hover{border-color:var(--v)}.dugme.ana{background:var(--v);border-color:var(--v);color:#03212a}.dugme.ana:hover{background:#8aeaf6}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-header .dugme{padding:10px 18px;font-size:15px}.havale{display:block;margin-top:10px;font-size:14px;color:var(--s);text-decoration:underline}.havale:hover{color:var(--v)}.dugmeler{display:flex;gap:12px;flex-wrap:wrap}
-.sayfa{padding:56px 0 72px}.js .sayfa{display:none}.js .sayfa.acik{display:block}
-#ana{padding:0}.giris{background:linear-gradient(90deg,#05141d 8%,#05141dcc 42%,#05141d66),linear-gradient(#0000 55%,#05141d),url(img/deniz.jpg) 100% 0/190%}.giris .kap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;align-items:center;padding-top:74px;padding-bottom:80px}
-h1{font:300 clamp(46px,6vw,78px)/1 var(--b);letter-spacing:-.02em;margin:0 0 18px;color:#fff}h1 b{display:block;font-weight:600;color:var(--v);font-size:.42em;letter-spacing:0;margin-bottom:12px}.giris p{font-size:18px;max-width:46ch;margin:0 0 28px;color:#cfe2e6}.giris p.not{font-size:14px;margin:18px 0 0;color:var(--s)}
-.cerceve{border:1px solid #2b6271;border-radius:10px;overflow:hidden;box-shadow:0 24px 70px #000a;background:#08131d}
-.sira{border-block:1px solid var(--c);background:#071b26}.sira .kap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.sira div div{padding:26px 28px;border-left:1px solid var(--c)}.sira div div:first-child{border:0;padding-left:0}.sira b{display:block;font:600 20px var(--b);color:#fff}.sira span{color:var(--s);font-size:15px}.sira em{font-style:normal;color:var(--a)}
-.dene{padding:70px 0}.dene .kap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}h2{font:300 clamp(34px,4vw,50px)/1.1 var(--b);margin:0 0 10px;color:#fff;letter-spacing:-.01em}.alt{color:var(--s);margin:0 0 34px;font-size:17px;max-width:62ch}
-.skor{display:flex;gap:44px;margin:26px 0 0}.skor small{color:var(--s);font-size:14px;display:block}.skor b{font:300 40px var(--b);font-variant-numeric:tabular-nums}.skor .bot b{color:var(--a)}
-.grup{font:600 21px var(--b);color:var(--a);margin:44px 0 6px}dl{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:52px}dl div{border-top:1px solid var(--c);padding:20px 0}dt{font-weight:600;font-size:17px;color:#fff}dd{margin:4px 0 0;color:var(--s)}
-.galeri-ana{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px}figure{margin:0}figure.genis{grid-column:1/-1}figcaption{color:var(--s);margin-top:10px;font-size:15px}.video{aspect-ratio:16/9;margin-top:10px;border:1px solid var(--c);border-radius:10px;overflow:hidden}.video iframe{width:100%;height:100%;border:0}
-.kampanya{color:#05141d;background:var(--a);font-weight:600;font-size:14px;padding:4px 12px;border-radius:4px;display:inline-block;margin-bottom:14px}.fiyatlar{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.paket{position:relative;border:1px solid var(--c);background:var(--y);border-radius:10px;padding:34px 30px;display:flex;flex-direction:column}.paket.one{border:2px solid var(--v)}.paket .rozet{position:absolute;top:-14px;left:28px;background:var(--v);color:#03212a;font-size:13px;font-weight:600;border-radius:4px;padding:3px 10px}.paket .sure{font:600 20px var(--b)}.eski{text-decoration:line-through;color:var(--s);min-height:26px;margin-top:14px}.tutar{font:300 54px/1.1 var(--b);color:#fff}.tutar small{font-size:22px;color:var(--s)}.gun{color:var(--s);margin:6px 0 10px}.indirim{color:var(--a);font-weight:600}.paket br{display:none}.paket .dugme{margin-top:26px;text-align:center}.pc-not{color:var(--s);margin:26px 0 60px}
-.firsat{display:grid;grid-template-columns:1fr 1fr;gap:56px;border-top:1px solid var(--c);padding-top:36px}.firsat .kart h3,.adim h3{margin:0;font:600 20px var(--b);color:#fff}.firsat .buyuk{font:300 32px var(--b);color:var(--a);margin:6px 0}.firsat p,.adim p{color:var(--s)}
-.adimlar{counter-reset:a;border-bottom:1px solid var(--c)}.adim{counter-increment:a;border-top:1px solid var(--c);padding:26px 0 18px 92px;position:relative}.adim:before{content:counter(a);position:absolute;left:10px;top:14px;font:300 54px var(--b);color:var(--v)}.adim p{margin:4px 0 0;max-width:75ch}
-details{border-top:1px solid var(--c);padding:20px 0}details:last-child{border-bottom:1px solid var(--c)}summary{font:600 18px var(--b);cursor:pointer;color:#fff}details p{color:var(--s);max-width:80ch;margin:10px 0 0}.uyari summary{color:var(--a)}
-footer{border-top:1px solid var(--c);padding:30px 0 42px;color:var(--s);font-size:14px}footer p{margin:0 0 8px}
-@media(max-width:980px){header .kap{flex-wrap:wrap;gap:0 16px}nav{order:3;width:100%;margin:0 -24px;padding:0 14px;width:calc(100% + 48px)}nav a{padding:10px 11px}header .dugme{margin-left:auto}.logo{padding:12px 0}.giris .kap,.dene .kap,.firsat{grid-template-columns:minmax(0,1fr);gap:36px}.giris .kap{padding-top:44px;padding-bottom:50px}.fiyatlar,dl,.galeri-ana{grid-template-columns:minmax(0,1fr)}.fiyatlar{gap:30px}}
-@media(max-width:640px){.sira .kap{grid-template-columns:1fr}.sira div div{border:0;border-top:1px solid var(--c);padding:18px 0}.sira div div:first-child{border:0}.adim{padding-left:60px}.adim:before{left:0}.logo small{display:none}.sayfa{padding-top:36px}}
-  .oyun-yan { display: grid; justify-items: center; gap: 14px; width: 100%; }
-  .oyun-yan .dugmeler { justify-content: center; }
-  .ipucu { color: #b9c0cc; font-size: 14px; text-align: center; min-height: 1.6em; margin: 0; }
-  .ipucu b { color: var(--vurgu); }
-  .oyun { width: min(100%, 380px); aspect-ratio: 1 / 1.02; border-radius: 6px; padding: 8px; position: relative;
-          background: linear-gradient(#3a2a1c, #22180f); border: 1px solid #6b5132;
-          box-shadow: 0 0 0 1px #000, 0 30px 90px rgba(0,0,0,.7); }
-  .oyun .baslik { height: 26px; margin: -2px 0 8px; border-radius: 3px; display: grid; place-items: center; font-size: 13px;
-                  color: #e9dcc4; background: linear-gradient(#6a2c1e, #4a1d13); border: 1px solid #8a5a3a; }
-  .oyun canvas { display: block; width: 100%; height: calc(100% - 34px); border: 1px solid #0d3550; border-radius: 2px;
-                 touch-action: manipulation; cursor: crosshair; }
-  .oyun .sayi { position: absolute; top: 46px; right: 18px; background: rgba(8,20,40,.7); border: 1px solid #3a6c96;
-                border-radius: 4px; padding: 2px 10px; font: 700 13px/1.4 ui-monospace, Consolas, monospace; color: #e6f2ff; }
-  .oyun .sure { position: absolute; left: 20px; right: 20px; bottom: 18px; height: 12px; border-radius: 6px;
-                background: #0b2236; border: 1px solid #3a6c96; overflow: hidden; }
-  .oyun .sure i { display: block; height: 100%; width: 100%; background: linear-gradient(#f6e15a, #c9a92a); transform-origin: left; }
-          background: rgba(10,16,24,.92); border: 1px solid var(--yesil); color: var(--yesil); padding: 10px 18px;
-          border-radius: 12px; font-weight: 800; white-space: nowrap; pointer-events: none; }
-.oyun-yan{min-width:0}
-/* Efektler: kart ışığı, düğme parlaması, fiyat sayacı, telefonda alttan menü */
-.paket{transition:transform .25s ease,border-color .25s,box-shadow .25s}
-.paket::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),#54dcee22,transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
-.paket:hover{border-color:var(--v);box-shadow:0 12px 34px -14px #54dcee66;transform:translateY(-4px)}
-.paket:hover::before{opacity:1}
-.paket .rozet{z-index:1}
-.tutar{font-variant-numeric:tabular-nums}
-.dugme{position:relative;overflow:hidden}
-.dugme::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff4d,transparent);transform:skewX(-20deg);pointer-events:none}
-.dugme:hover::after{left:120%;transition:left .6s ease}
-.efekt .paket.gizli{opacity:0;transform:translateY(24px)}
-.efekt .paket.gel{transition:opacity .6s ease,transform .6s ease,border-color .25s,box-shadow .25s}
-.menu-btn{display:none;background:none;border:1px solid var(--c);color:var(--m);border-radius:7px;width:42px;height:38px;font-size:20px;line-height:1;cursor:pointer}
-.cekmece{position:fixed;left:0;right:0;bottom:0;background:var(--y);border-top:1px solid var(--c);border-radius:16px 16px 0 0;padding:10px 22px 28px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:30;visibility:hidden}
-.cekmece.acik{transform:none;visibility:visible}
-.cekmece .tutamac{width:44px;height:5px;border-radius:3px;background:var(--c);margin:4px auto 12px}
-.cekmece a{display:block;color:var(--m);text-decoration:none;padding:13px 4px;border-bottom:1px solid #19425099;font-size:17px;font-weight:600}
-.cekmece a[aria-current]{color:var(--v)}
-.perde{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .3s;z-index:29}
-.perde.acik{opacity:1;pointer-events:auto}
-@media(max-width:720px){.js nav{display:none}.js .menu-btn{display:block}}
-@media(prefers-reduced-motion:reduce){.paket,.paket.gel,.cekmece,.dugme:hover::after{transition:none}.paket:hover{transform:none}}
+  :root{
+    --IMG:"img/";
+    --abyss:#02080c;
+    --deep:#04131b;
+    --deep-2:#071d28;
+    --edge:#12313f;
+    --gold:#f4b942;
+    --gold-2:#ffd77a;
+    --gold-glow:#f4b94266;
+    --text:#eef4f6;
+    --dim:#9db2ba;
+    --mute:#5f7b86;
+    --ok:#5ee08a;
+    --warn:#f4b942;
+    --disp:"Unbounded",system-ui,sans-serif;
+    --ui:"Manrope",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --ease:cubic-bezier(.77,0,.18,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--abyss);color:var(--text);font:16px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+  body{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--gold);color:#000}
+
+  /* ================= YÜKLEME ================= */
+  #loader{position:fixed;inset:0;z-index:100;background:var(--abyss);display:grid;place-items:center;transition:transform 1s var(--ease),opacity .4s 0.7s}
+  #loader.done{transform:translateY(-100%);}
+  #loader .in{display:grid;justify-items:center;gap:22px}
+  #loader .mark{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px #f4b94260,0 0 60px var(--gold-glow);animation:rise .9s var(--ease) both,glow 1.6s ease-in-out infinite alternate}
+  @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.9)}}
+  @keyframes glow{to{box-shadow:0 0 0 1px #f4b942a0,0 0 90px #f4b94299}}
+  #loader .pct{font:900 64px/1 var(--disp);color:var(--gold);text-shadow:0 0 30px var(--gold-glow);font-variant-numeric:tabular-nums}
+  #loader .cap{font:500 12px var(--mono);letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+
+  /* ================= ÜST BAR ================= */
+  header{position:fixed;top:0;left:0;right:0;z-index:20;height:76px;display:flex;align-items:center;padding:0 44px;gap:40px;
+    background:linear-gradient(#02080ce0,#02080c00)}
+  .logo{display:flex;align-items:center;gap:12px;font:900 19px var(--disp);letter-spacing:.06em}
+  .logo img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 18px var(--gold-glow)}
+  .logo small{font:500 11px var(--mono);color:var(--mute);letter-spacing:.05em;margin-left:2px}
+  header nav{display:flex;gap:6px;margin-left:auto}
+  header nav button{font:600 13.5px var(--ui);color:var(--dim);padding:8px 14px;border-radius:99px;transition:color .2s,background .2s}
+  header nav button:hover{color:var(--text)}
+  header nav button.on{color:#000;background:var(--gold)}
+  .buy{font:700 14px var(--ui);color:#000;background:linear-gradient(180deg,var(--gold-2),var(--gold));padding:11px 22px;border-radius:99px;
+    box-shadow:0 0 0 1px #ffffff40 inset,0 8px 30px var(--gold-glow);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+  .buy:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #ffffff60 inset,0 10px 40px #f4b94299}
+  .dl-btn{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--ui);color:var(--gold);padding:10px 18px;border-radius:99px;border:1px solid #f4b94288;background:#f4b94214;margin:0 10px 0 14px;white-space:nowrap;transition:background .2s,box-shadow .2s}
+  .dl-btn svg{width:16px;height:16px}
+  .dl-btn:hover{background:#f4b94230;box-shadow:0 0 24px #f4b94244}
+  #dlm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#01060acc;backdrop-filter:blur(10px);padding:20px}
+  #dlm[hidden]{display:none}
+  .dlm-box{position:relative;width:min(460px,100%);padding:34px 32px 26px;border-radius:24px;background:linear-gradient(180deg,#0a1c26,#04121a);border:1px solid #f4b94255;box-shadow:0 0 0 1px #ffffff08 inset,0 30px 90px #000c,0 0 80px #f4b9421f;text-align:center;animation:dlmin .35s var(--ease)}
+  @keyframes dlmin{from{opacity:0;transform:scale(.94)}}
+  .dlm-x{position:absolute;top:12px;right:14px;font:400 26px/1 var(--ui);color:var(--mute);padding:4px 8px}
+  .dlm-x:hover{color:var(--text)}
+  .dlm-ico{width:58px;height:58px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;color:#000;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 0 30px var(--gold-glow)}
+  .dlm-ico svg{width:28px;height:28px}
+  .dlm-box h3{font:900 24px var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+  .dlm-box p{color:var(--dim);margin:10px 0 20px;font-size:14.5px;line-height:1.55}
+  #dlm-f{display:grid;gap:10px}
+  #dlm-k{font:500 15px var(--mono);letter-spacing:.06em;text-align:center;color:var(--text);background:#02080c;border:1px solid #ffffff22;border-radius:14px;padding:15px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+  #dlm-k:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4b94233}
+  #dlm-k.bad{border-color:#ff5a5a;box-shadow:0 0 0 3px #ff5a5a33;animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  #dlm-f .cta{justify-content:center;width:100%}
+  #dlm-f .cta[disabled]{opacity:.6;pointer-events:none}
+  .dlm-msg{min-height:22px;margin-top:10px;font-size:13.5px}
+  .dlm-msg.err{color:#ff8a8a}.dlm-msg.ok{color:#7dffb0}
+  .dlm-file{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:12px 14px;border-radius:12px;background:#ffffff08;font-size:13px}
+  .dlm-file span{color:var(--mute)}
+  .dlm-alt{margin-top:16px;font-size:13px;color:var(--mute)}
+  .dlm-alt a{color:var(--gold)}
+
+  /* ================= YATAY RAY ================= */
+  #track{position:fixed;inset:0;display:flex;transition:transform 1.05s var(--ease);will-change:transform}
+  .panel{flex:none;width:100vw;height:100vh;position:relative;overflow:hidden;padding:110px 7vw 96px;display:flex;flex-direction:column;justify-content:center}
+  .panel > .bgnum{position:absolute;right:-1vw;bottom:-6vh;font:900 38vh/1 var(--disp);color:transparent;-webkit-text-stroke:1px #ffffff0d;pointer-events:none;user-select:none}
+
+  /* sırayla belirme */
+  .rv{opacity:0;transition:opacity .8s ease}
+  .panel.act .rv{opacity:1;transform:none}
+  .panel.act .rv:nth-child(2){transition-delay:.08s}.panel.act .rv:nth-child(3){transition-delay:.16s}
+  .panel.act .rv:nth-child(4){transition-delay:.24s}.panel.act .rv:nth-child(5){transition-delay:.32s}
+  .d1{transition-delay:.15s!important}.d2{transition-delay:.3s!important}.d3{transition-delay:.45s!important}.d4{transition-delay:.6s!important}
+
+  .eyebrow{font:500 12px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  h2{font:900 clamp(34px,4.6vw,70px)/.98 var(--disp);letter-spacing:-.02em;text-transform:uppercase}
+  h2 em{font-style:normal;color:var(--gold);text-shadow:0 0 40px var(--gold-glow)}
+  .lead{color:var(--dim);font-size:17px;max-width:34em;margin-top:16px}
+
+  /* ================= 1 · ANA ================= */
+  .hero{padding-top:76px}
+  .hero .bg{position:absolute;inset:0;background:url("img/deniz.jpg") 18% 60%/cover no-repeat;transform:scale(1.08);transition:transform 6s ease-out}
+  .hero.act .bg{transform:scale(1)}
+  .hero .shade{position:absolute;inset:0;background:
+      linear-gradient(90deg,#02080c00 0%,#02080c30 32%,#02080cd9 58%,#02080c 78%),
+      linear-gradient(0deg,#02080c 0%,#02080c00 30%),
+      linear-gradient(180deg,#02080cb0 0%,#02080c00 22%)}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+  .hero .copy{position:relative;z-index:2;margin-left:auto;width:min(720px,56vw)}
+  .hero h1{font:900 clamp(44px,min(7.4vw,12.5vh),122px)/.9 var(--disp);letter-spacing:-.035em;text-transform:uppercase}
+  .hero h1 .l{display:block}
+  .hero h1 .l > span{display:block;opacity:0;transition:opacity .9s ease}
+  .hero.act h1 .l > span{opacity:1;transform:none}
+  .hero.act h1 .l:nth-child(2) > span{transition-delay:.1s}
+  .hero.act h1 .l:nth-child(3) > span{transition-delay:.2s}
+  .hero h1 .g{color:var(--gold);text-shadow:0 0 50px #f4b94280,0 0 120px #f4b94240}
+  .hero .lead{font-size:18.5px;color:#c9d7dc}
+  .ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .cta{display:inline-flex;align-items:center;gap:12px;font:700 15.5px var(--ui);padding:17px 28px;border-radius:99px;transition:transform .2s,box-shadow .2s,background .2s}
+  .cta.gold{color:#000;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 0 0 1px #ffffff50 inset,0 14px 50px #f4b94270}
+  .cta.gold:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #ffffff70 inset,0 18px 60px #f4b942a0}
+  .cta.line{border:1px solid #ffffff38;background:#ffffff08;backdrop-filter:blur(8px)}
+  .cta.line:hover{background:#ffffff14}
+  .cta.card{color:var(--gold);border:1px solid #f4b94280;background:#f4b94214;backdrop-filter:blur(8px)}
+  .cta.card:hover{background:#f4b94226;box-shadow:0 10px 40px #f4b94233}
+  .cta svg{width:18px;height:18px}
+  .promo{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--dim);padding:8px 14px 8px 8px;border-radius:99px;background:#ffffff08;border:1px solid #ffffff14}
+  .promo b{font:700 12px var(--mono);color:#000;background:var(--ok);padding:3px 9px;border-radius:99px}
+  .promo strong{color:var(--gold)}
+  .strip{position:absolute;z-index:2;left:7vw;right:7vw;bottom:92px;display:grid;grid-template-columns:repeat(4,auto);justify-content:end;gap:46px}
+  .strip div{border-left:1px solid var(--edge);padding-left:16px}
+  .strip b{display:block;font:900 26px/1.1 var(--disp);color:var(--text)}
+  .strip span{font-size:12.5px;color:var(--mute)}
+
+  @media (max-height:860px) and (min-width:901px){
+    .strip{display:none}
+    .hero .ctas{margin-top:22px}
+  }
+  /* ================= 2 · BOTLAR ================= */
+  .bots-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;max-width:1320px;margin-inline:auto}
+  .bots-head .lead{margin:0 0 10px;max-width:26em}
+  .bots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px auto 0;max-width:1320px;height:min(48vh,430px);perspective:1200px}
+  .bot{--c:#f4b942;--cg:#f4b94255;position:relative;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+    background:#04121a;border:1px solid #ffffff14;transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .3s,box-shadow .4s}
+  .panel .bot{opacity:0}
+  .panel.act .bot{animation:cardin .9s var(--ease) both}
+  .panel.act .bot:nth-child(2){animation-delay:.1s}.panel.act .bot:nth-child(3){animation-delay:.2s}.panel.act .bot:nth-child(4){animation-delay:.3s}
+  @keyframes cardin{from{opacity:0}to{opacity:1}}
+  .bot.tilt{transition:transform .15s ease-out,border-color .3s,box-shadow .4s}
+  .bot:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 30px 80px #000c,0 0 60px var(--cg)}
+  .bot .sheen{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%),#ffffff1c,transparent 45%)}
+  .bot:hover .sheen{opacity:1}
+  .bot.en{--c:#4fd8ff;--cg:#4fd8ff44}
+  .bot.ef{--c:#c58bff;--cg:#c58bff44}
+  .bot.pv{--c:#ff5a5a;--cg:#ff5a5a40}
+
+  .scene{position:relative;flex:1;min-height:0;overflow:hidden;border-bottom:1px solid #ffffff10}
+  .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04121a 2%,#04121a00 55%)}
+  .bot .st{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:99px;backdrop-filter:blur(8px)}
+  .bot .st i{width:7px;height:7px;border-radius:50%}
+  .st.ok{color:var(--ok);background:#03140cb0;border:1px solid #5ee08a40}.st.ok i{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.8s infinite}
+  .st.ts{color:#d9b8ff;background:#120a1cb0;border:1px solid #c58bff50}.st.ts i{background:#c58bff;box-shadow:0 0 10px #c58bff;animation:pulse 1.8s infinite}
+  .st.dv{color:#ff9a9a;background:#1a0808b0;border:1px solid #ff5a5a40}.st.dv i{border:1px solid #ff9a9a}
+  @keyframes pulse{50%{opacity:.35}}
+  .bot .no{position:absolute;z-index:3;top:16px;right:18px;font:900 15px var(--disp);color:#ffffff30}
+
+  /* balık: gerçek ekran görüntüsü */
+  .sc-fish{background:url("img/panel.jpg") 22% 40%/cover}
+  .sc-fish::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#f4b94233,transparent 60%)}
+  .bot:hover .sc-fish{animation:pan 6s ease-in-out infinite alternate}
+  @keyframes pan{to{background-position:60% 40%}}
+  .live{position:absolute;z-index:3;left:16px;bottom:14px;font:500 11.5px var(--mono);color:#ffe3a6;display:flex;gap:8px;align-items:center;background:#02080cb8;border:1px solid #f4b94240;padding:5px 10px;border-radius:8px}
+  .live b{color:var(--gold)}
+
+  /* enerji: kristaller */
+  .sc-en{background:radial-gradient(circle at 50% 60%,#0f4d63,#04121a 70%)}
+  .inv{position:absolute;z-index:1;left:50%;top:60%;height:66%;aspect-ratio:232/300;transform:translate(-50%,-50%) perspective(600px) rotateY(-8deg) rotateX(4deg);border-radius:10px;overflow:hidden;border:1px solid #4fd8ff80;box-shadow:0 0 0 4px #04121a,0 0 34px #4fd8ff66,0 18px 40px #000a;transition:transform .6s var(--ease)}
+  .bot:hover .inv{transform:translate(-50%,-50%) perspective(600px) rotateY(0) rotateX(0) scale(1.04)}
+  .inv img{width:100%;display:block;animation:invpan 9s ease-in-out infinite alternate}
+  @keyframes invpan{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + 300/232*100cqw))}}
+  .inv{container-type:inline-size}
+  .inv .scan{position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,#4fd8ff40 85%,#bff3ff);mix-blend-mode:screen;animation:scan 3.2s linear infinite;pointer-events:none}
+  @keyframes scan{to{top:100%}}
+  @keyframes float{50%{transform:translate(-50%,-56%)}}
+  .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#bff3ff;box-shadow:0 0 8px #4fd8ff;animation:spark 3s linear infinite;opacity:0}
+  @keyframes spark{10%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+
+  /* efsun: büyü çemberi */
+  .sc-ef{background:radial-gradient(circle at 50% 55%,#3b1d5c,#04121a 70%)}
+  .sc-ef svg{position:absolute;left:50%;top:54%;width:74%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 14px #c58bffaa)}
+  .sc-ef .r1{transform-origin:100px 100px;animation:spin 18s linear infinite}
+  .sc-ef .r2{transform-origin:100px 100px;animation:spin 12s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sc-ef .runes{opacity:.45;z-index:0}
+  .spin3d{position:absolute;inset:6px 0 34px;z-index:2;perspective:700px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none}
+  .spin3d.drag{cursor:grabbing}
+  .card3d{position:relative;height:96%;aspect-ratio:1/2;transform-style:preserve-3d;will-change:transform}
+  .card3d .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(16% 0,84% 0,100% 8%,100% 92%,84% 100%,16% 100%,0 92%,0 8%)}
+  .card3d .front{transform:translateZ(5px);filter:drop-shadow(0 0 18px #c58bffaa)}
+  .card3d .front img{width:100%;height:100%;display:block;object-fit:cover}
+  .card3d .front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff55 48%,transparent 60%);background-size:250% 100%;background-position:var(--gl,100%) 0;mix-blend-mode:overlay}
+  .card3d .back{transform:rotateY(180deg) translateZ(5px);background:linear-gradient(160deg,#2b1446,#0b0616);border:2px solid #c58bff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+  .card3d .back img{width:42%;border-radius:8px;box-shadow:0 0 18px #c58bff}
+  .card3d .back b{font:900 10px var(--disp);letter-spacing:.08em;color:#e2c6ff}
+  .card3d .back small{font:500 8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a98bd0}
+  .card3d .edge{position:absolute;top:8%;bottom:8%;width:10px;background:linear-gradient(#8a6a2a,#e8c36a,#8a6a2a)}
+  .card3d .e1{left:-5px;transform:rotateY(90deg)}.card3d .e2{right:-5px;transform:rotateY(90deg)}
+  .spin3d .floor{position:absolute;bottom:4%;left:50%;width:46%;height:14%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#c58bff66,transparent 70%);filter:blur(4px);pointer-events:none}
+  .drag-hint{position:absolute;z-index:3;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font:500 10.5px var(--mono);letter-spacing:.1em;color:#e2c6ffcc;padding:5px 9px;border-radius:99px;background:#1a0b2ecc;border:1px solid #c58bff55;transition:opacity .4s}
+  .spin3d.used ~ .drag-hint{opacity:0}
+  .meter{position:absolute;z-index:3;left:16px;right:16px;bottom:14px;height:6px;border-radius:3px;background:#ffffff14;overflow:hidden}
+  .meter i{display:block;height:100%;width:78%;border-radius:3px;background:repeating-linear-gradient(45deg,#c58bff 0 8px,#a56be8 8px 16px);background-size:22px 22px;animation:stripes 1s linear infinite;box-shadow:0 0 12px #c58bff}
+  @keyframes stripes{to{background-position:22px 0}}
+
+  /* pvp: kılıçlar + kilit */
+  .sc-pv{background:radial-gradient(circle at 50% 55%,#4a1010,#04121a 70%)}
+  .sc-pv svg{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #ff5a5a88);opacity:.28}
+  .duel{position:absolute;z-index:2;left:7%;right:7%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px}
+  .hp small{display:block;font:700 9.5px var(--mono);letter-spacing:.16em;color:#ffd0d0;margin-bottom:5px}
+  .hp.foe small{text-align:right}
+  .hp b{display:block;height:9px;border-radius:5px;background:#1a0707;border:1px solid #ffffff22;overflow:hidden}
+  .hp i{display:block;height:100%;border-radius:5px}
+  .hp.me i{background:linear-gradient(90deg,#3fd27a,#9dffbf);box-shadow:0 0 10px #3fd27a;animation:hpme 6s steps(1) infinite}
+  .hp.foe b{transform:scaleX(-1)}
+  .hp.foe i{background:linear-gradient(90deg,#ff3b3b,#ff9a7a);box-shadow:0 0 10px #ff3b3b;transition:width .25s;animation:hpfoe 6s infinite}
+  @keyframes hpfoe{0%,8%{width:100%}12%,26%{width:72%}30%,46%{width:30%}50%,62%{width:14%}66%,92%{width:0}100%{width:100%}}
+  @keyframes hpme{0%{width:100%}40%{width:91%}96%{width:91%}}
+  .vs{font:900 20px var(--disp);color:#fff;text-shadow:0 0 14px #ff3b3b,0 0 30px #ff3b3b;animation:vs 1.5s ease-in-out infinite;line-height:1;padding-bottom:1px}
+  @keyframes vs{50%{transform:scale(1.18)}}
+  .dmg{position:absolute;z-index:3;right:10%;top:33%;font:900 14px var(--disp);color:#ffe3a1;text-shadow:0 0 10px #ff6a00,0 2px 0 #000;opacity:0;pointer-events:none;white-space:nowrap;animation:dmg 6s infinite}
+  .dmg.crit{color:#ff5a5a;font-size:13px;text-shadow:0 0 14px #ff0000,0 2px 0 #000}
+  .dmg.d1{animation-delay:.6s}.dmg.d2{animation-delay:1.8s;right:6%}.dmg.d3{animation-delay:3s;right:16%}.dmg.d4{animation-delay:3.95s;right:10%}
+  .dmg.hit{left:10%;right:auto;color:#d7ffe3;text-shadow:0 0 10px #3fd27a,0 2px 0 #000;font-size:13px;animation-delay:2.4s}
+  @keyframes dmg{0%{opacity:0;transform:translateY(0) scale(.6)}2%{opacity:1;transform:translateY(-8px) scale(1.15)}5%{transform:translateY(-14px) scale(1)}14%{opacity:0;transform:translateY(-44px)}100%{opacity:0}}
+  .ko{position:absolute;z-index:4;left:50%;top:50%;font:900 44px var(--disp);color:#ffd77a;letter-spacing:.04em;text-shadow:0 0 20px #f4b942,0 0 50px #ff5a00,0 3px 0 #000;opacity:0;transform:translate(-50%,-50%) scale(2);animation:ko 6s infinite;pointer-events:none}
+  @keyframes ko{0%,66%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}94%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+  .sc-pv::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash 6s infinite;pointer-events:none;z-index:1}
+  @keyframes flash{0%,65%{opacity:0}67%{opacity:.18}72%,100%{opacity:0}}
+  .stamp{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%) rotate(-4deg);font:900 13px var(--disp);letter-spacing:.08em;color:#ff7a7a;border:2px solid #ff7a7a;padding:4px 10px;border-radius:6px;background:#1a0606cc;text-shadow:0 0 18px #ff5a5a}
+
+  .info{position:relative;z-index:2;padding:16px 20px 18px;display:flex;flex-direction:column;flex:none}
+  .bot .n{font:500 11.5px var(--mono);color:var(--mute)}
+  .bot h3{font:900 clamp(15px,1.25vw,21px)/1.02 var(--disp);white-space:nowrap;text-transform:uppercase;margin:6px 0 8px;letter-spacing:-.01em}
+  .bot h3 span{color:var(--c);text-shadow:0 0 24px var(--cg)}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tags span{font-size:11.5px;font-weight:600;color:var(--dim);padding:3px 9px;border-radius:99px;background:#ffffff08;border:1px solid #ffffff12}
+  .bot .act{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;
+    background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);color:var(--c);transition:background .2s}
+  .bot .act:hover{background:color-mix(in srgb,var(--c) 24%,transparent)}
+  .bot.fi .act{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#000;border:0;box-shadow:0 8px 30px var(--gold-glow)}
+
+  /* ================= 3 · ÖZELLİKLER ================= */
+  .feat-wrap{display:block}
+  .feat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
+  .feat-head .lead{margin:0 0 8px}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fcol{display:flex;flex-direction:column;gap:10px}
+  .fcol h4{font:500 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:0 4px 6px}
+  .f{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:12px 16px;border-radius:14px;background:#ffffff05;border:1px solid #ffffff0d;transition:background .25s,border-color .25s}
+  .f:hover{background:#f4b9420d;border-color:#f4b94240}
+  .f svg{width:38px;height:38px;padding:9px;border-radius:10px;background:#f4b94214;color:var(--gold)}
+  .f b{display:block;font-weight:700;font-size:14.5px;line-height:1.3}
+  .f span{display:block;font-size:13px;color:var(--dim);line-height:1.45;margin-top:3px}
+
+  /* ================= 4 · GÖRÜNTÜLER ================= */
+  .shots{display:grid;grid-template-columns:1fr 300px;gap:20px;margin-top:34px;height:min(56vh,540px)}
+  .stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--edge);background:#000;box-shadow:0 40px 100px #000c,0 0 80px #f4b94214}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .6s,transform .9s var(--ease)}
+  .stage img.on{opacity:1;transform:none}
+  .stage .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;background:linear-gradient(#0000,#000d);font-weight:700}
+  .thumbs{display:flex;flex-direction:column;gap:10px}
+  .thumbs button{flex:1;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;text-align:left;padding:8px;border-radius:14px;border:1px solid #ffffff0d;background:#ffffff05;transition:all .25s}
+  .thumbs button:hover{background:#ffffff0c}
+  .thumbs button.on{border-color:var(--gold);background:#f4b94212;box-shadow:0 0 30px #f4b94222}
+  .thumbs img{width:92px;height:100%;max-height:66px;object-fit:cover;border-radius:8px}
+  .thumbs span{font-weight:700;font-size:14px}
+  .thumbs small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+
+
+  /* ================= VİDEO ================= */
+  .vid-wrap{display:grid;grid-template-columns:minmax(280px,1fr) 1.9fr;gap:5vw;align-items:center}
+  .player{position:relative;display:block;width:100%;aspect-ratio:16/9;max-height:62vh;border-radius:22px;overflow:hidden;background:#000;
+    border:1px solid #f4b94250;box-shadow:0 40px 110px #000d,0 0 90px #f4b9421f;cursor:pointer}
+  .player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(1.1);transition:transform 1.2s var(--ease),filter .4s}
+  .player:hover img{transform:scale(1.04);filter:brightness(.85)}
+  .player::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#02080ccc,#02080c00 45%)}
+  .pbtn{position:absolute;z-index:2;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;display:grid;place-items:center;color:#000;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 0 0 1px #ffffff60 inset,0 0 60px #f4b942aa;transition:transform .3s var(--ease)}
+  .pbtn::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #f4b94280;animation:ring 1.8s ease-out infinite}
+  @keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+  .pbtn svg{width:40px;height:40px;margin-left:5px}
+  .player:hover .pbtn{transform:scale(1.08)}
+  .vt{position:absolute;z-index:2;left:26px;bottom:22px;font:700 16px var(--ui);text-align:left}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+  .vid-wrap h2{font-size:clamp(30px,3.6vw,56px)}
+  .vnote{margin-top:22px;font-size:14px;color:var(--mute)}
+  .vnote a{color:var(--gold);font-weight:700}
+
+  /* ================= DENE ================= */
+  .play{display:grid;grid-template-columns:1fr auto;gap:6vw;align-items:center}
+  .score{display:flex;gap:16px;margin-top:34px}
+  .score div{padding:18px 24px;border-radius:18px;background:#ffffff06;border:1px solid #ffffff12;min-width:170px}
+  .score small{font:500 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  .score b{display:block;font:900 46px/1.1 var(--disp);font-variant-numeric:tabular-nums}
+  .score .p b{color:var(--gold);text-shadow:0 0 30px var(--gold-glow)}
+  .hits{display:flex;gap:6px;margin:22px 0 8px}
+  .hits i{width:44px;height:6px;border-radius:3px;background:#ffffff14;transition:background .2s,box-shadow .2s}
+  .hits i.on{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+  .gmsg{color:var(--dim);min-height:26px}
+  .pond{width:min(56vh,520px);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px #f4b94240,0 0 0 14px #ffffff05,0 0 0 15px #ffffff10,0 40px 120px #000,0 0 120px #1e8fb033}
+  .pond canvas{display:block;width:100%;height:100%;cursor:crosshair}
+
+  /* ================= 6 · FİYATLAR ================= */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;align-items:center}
+  .plan{position:relative;border-radius:24px;padding:30px;background:linear-gradient(180deg,#0a2331,#051720);border:1px solid var(--edge)}
+  .plan.hl{padding:40px 32px;background:linear-gradient(180deg,#22311f00,#0000),linear-gradient(180deg,#1c2e38,#07171f);border:1px solid #f4b942a0;
+    box-shadow:0 0 0 1px #f4b94240,0 30px 90px #000c,0 0 90px #f4b94222}
+  .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#000;background:var(--gold);padding:6px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 30px var(--gold-glow)}
+  .plan h3{font:700 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .plan .pr{font:900 clamp(38px,3.6vw,56px)/1 var(--disp);margin:16px 0 6px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .plan.hl .pr{color:var(--gold);text-shadow:0 0 40px var(--gold-glow)}
+  .plan .pr small{font:700 17px var(--ui);color:var(--dim);margin-left:6px;letter-spacing:0;text-shadow:none}
+  .plan .was{font-size:13.5px;color:var(--mute);min-height:22px}
+  .plan .was s{margin-right:8px}.plan .was em{font-style:normal;color:var(--ok);font-weight:700}
+  .plan ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px;font-size:14px;color:var(--dim)}
+  .plan li{display:flex;justify-content:space-between;border-bottom:1px dashed #ffffff12;padding-bottom:9px}
+  .plan li b{color:var(--text);font-weight:600}
+  .plan .go{display:block;text-align:center;font-weight:700;padding:14px;border-radius:99px;border:1px solid #ffffff30;transition:background .2s}
+  .plan .go:hover{background:#ffffff10}
+  .plan.hl .go{border:0;color:#000;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 10px 40px var(--gold-glow)}
+  .plan .alt{display:block;text-align:center;font-size:12.5px;color:var(--mute);margin-top:10px}
+  .plan .alt:hover{color:var(--text)}
+  .perks{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+  .perk{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:99px;background:#ffffff06;border:1px solid #ffffff12;font-size:14px;color:var(--dim)}
+  .perk b{font:900 14px var(--disp);color:#000;background:var(--gold);padding:8px 12px;border-radius:99px}
+  .perk a{color:var(--gold);font-weight:700;margin-left:6px}
+  .fine{font-size:12.5px;color:var(--mute);margin-top:14px;max-width:70em}
+
+  /* ================= 7 · NASIL ================= */
+  .how{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--edge)}
+  .step{padding:30px 28px 0 0;position:relative}
+  .step + .step{padding-left:28px;border-left:1px solid var(--edge)}
+  .step .num{font:900 84px/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--gold);opacity:.9}
+  .step h3{font:700 19px var(--ui);margin:16px 0 8px}
+  .step p{font-size:14.5px;color:var(--dim)}
+  .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .step + .step::before{left:-5px}
+  .dlbar{margin-top:44px;display:flex;align-items:center;gap:22px;padding:18px 18px 18px 26px;border-radius:99px;background:#ffffff06;border:1px solid #ffffff12;max-width:860px}
+  .dlbar div{flex:1}
+  .dlbar b{display:block;font-weight:700}
+  .dlbar span{font-size:13px;color:var(--mute)}
+
+  /* ================= 8 · SSS ================= */
+  .faq{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:28px;margin-top:34px;height:min(52vh,480px)}
+  .faq ul{list-style:none;display:flex;flex-direction:column;gap:3px;overflow:auto;padding-right:6px}
+  .faq li button{width:100%;text-align:left;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--dim);display:flex;justify-content:space-between;gap:10px;transition:all .2s;border:1px solid transparent}
+  .faq li button::after{content:"→";color:var(--mute);transition:transform .2s}
+  .faq li button:hover{color:var(--text);background:#ffffff06}
+  .faq li button.on{color:var(--text);background:#f4b94212;border-color:#f4b94255}
+  .faq li button.on::after{color:var(--gold);transform:translateX(4px)}
+  .faq li button.w{color:#f7a07a}
+  .ans{border-radius:22px;padding:34px 38px;background:linear-gradient(180deg,#0a2331,#051720);border:1px solid var(--edge);overflow:auto;position:relative}
+  .ans h3{font:900 clamp(20px,1.9vw,28px)/1.15 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:16px}
+  .ans p{font-size:16px;color:#c9d7dc;max-width:40em}
+  .ans .warn{margin-top:18px;padding:12px 16px;border-radius:12px;background:#f7a07a14;border:1px solid #f7a07a40;color:#f7c0a6;font-size:14px}
+  .ans .help{margin-top:26px;font-size:14px;color:var(--mute)}
+  .ans .help a{color:var(--gold);font-weight:700}
+  .legal{position:absolute;left:7vw;right:7vw;bottom:70px;font-size:11.5px;color:var(--mute);max-width:80em}
+
+  /* ================= ALT KONTROL ================= */
+  .hud{position:fixed;left:44px;right:44px;bottom:26px;z-index:20;display:flex;align-items:center;gap:20px;pointer-events:none}
+  .hud > *{pointer-events:auto}
+  .count{font:500 13px var(--mono);color:var(--mute);min-width:76px}
+  .count b{color:var(--text);font-weight:500}
+  .prog{flex:1;height:2px;background:#ffffff14;border-radius:2px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:var(--gold);box-shadow:0 0 12px var(--gold);transition:width 1.05s var(--ease)}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff26;display:grid;place-items:center;transition:all .2s;background:#02080c80;backdrop-filter:blur(6px)}
+  .arrows button:hover{border-color:var(--gold);color:var(--gold)}
+  .arrows button:disabled{opacity:.25;pointer-events:none}
+  .arrows svg{width:18px;height:18px}
+  .hint{font:500 11.5px var(--mono);color:var(--mute);letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+  .hint i{width:16px;height:24px;border:1.5px solid var(--mute);border-radius:9px;position:relative}
+  .hint i::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:5px;margin-left:-1px;background:var(--gold);border-radius:1px;animation:wheel 1.6s infinite}
+  @keyframes wheel{60%{transform:translateY(7px);opacity:0}}
+
+  /* ================= DAR EKRAN: normal kaydırma ================= */
+  @media (max-width:900px), (max-height:620px){
+    body{overflow:auto}
+    #track{position:static;display:block;transform:none!important}
+    .panel{width:auto;height:auto;min-height:auto;padding:90px 22px 60px}
+    .panel > .bgnum,.hud,header nav{display:none}
+    header{padding:0 20px}
+    .rv{opacity:1;transform:none}
+    .hero{min-height:100vh;justify-content:flex-end}
+    .hero .copy{width:auto}
+    .hero .bg{background-position:22% center}
+    .hero .shade{background:linear-gradient(0deg,#02080c 10%,#02080ccc 50%,#02080c40)}
+    .strip{position:static;grid-template-columns:1fr 1fr;justify-content:start;gap:18px;margin-top:34px}
+    .hero h1 .l > span{transform:none;opacity:1}
+    .bots,.feat-grid,.plans,.how,.shots,.faq,.play,.vid-wrap{grid-template-columns:1fr;height:auto}
+    .feat-wrap{grid-template-columns:1fr}
+    .bot{min-height:360px}
+    .bots-head{display:block}
+    .stage{height:56vw}
+    .thumbs{flex-direction:row;overflow-x:auto}
+    .thumbs button{flex:none;grid-template-columns:1fr;width:140px}
+    .thumbs img{width:100%}
+    .pond{width:100%}
+    .step + .step{border-left:0;padding-left:0}
+    .legal{position:static;margin-top:30px}
+    .faq ul{max-height:none}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="kap"><a class="logo" href="#ana" data-sekme="ana">Poseidon <small>v1.60.3</small></a>
-<nav aria-label="Sayfalar"><a href="#ana" data-sekme="ana">Ana sayfa</a><a href="#ozellikler" data-sekme="ozellikler">Özellikler</a><a href="#goruntuler" data-sekme="goruntuler">Görüntüler</a><a href="#fiyatlar" data-sekme="fiyatlar">Fiyatlar</a><a href="#nasil" data-sekme="nasil">Nasıl alınır</a><a href="#sss" data-sekme="sss">SSS</a></nav><a class="dugme ana shopier" href="#">Satın al</a><button class="menu-btn" type="button" aria-label="Menü" aria-expanded="false">☰</button></div></header>
-<main>
-<section class="sayfa" id="ana">
-  <div class="giris"><div class="kap"><div><h1><b>Metin2 balık botu</b>Poseidon</h1>
-    <p>Yemi takar, oltayı atar, balığı tutar. Oyunun belleğine dokunmaz; ekrana bakıp fare ve klavye ile, bir oyuncu gibi çalışır.</p>
-    <div class="dugmeler"><a class="dugme ana telegram" href="#">Telegram'dan satın al</a><a class="dugme" href="https://github.com/Aren80/poseidon-surum/releases/download/poseidon-guncel/Poseidon-Kurulum.zip">İndir (Windows)</a></div>
-    <p class="not">Kampanya: aylık 1.500 TL. 1 gün ücretsiz deneme var.</p></div>
-    <div class="cerceve"><img src="img/panel.jpg" width="1100" height="780" alt="Poseidon ana sayfası"></div></div></div>
-  <div class="sira"><div class="kap"><div><b>Balık botu</b><span>Yayında, bugün kullanabilirsiniz</span></div><div><b>Kostüm efsun botu</b><span>Geliştirildi, <em>test aşamasında</em></span></div><div><b>Enerji Parçası botu</b><span>Yayında, key'inize ekletebilirsiniz</span></div></div></div>
-  <div class="dene"><div class="kap"><div><h2>Sen kaç balık tutabilirsin?</h2><p class="alt" style="margin:0">Balık halkanın içindeyken üstüne tıkla; 3 isabet bir balık eder. Sonra "Botu izle"ye bas, farkı gör.</p>
-    <div class="skor"><div><small>Sen</small><b id="skor-sen">0 / 0</b></div><div class="bot"><small>Poseidon</small><b id="skor-bot">0 / 0</b></div></div></div>
-    <div class="oyun-yan">
-      <div class="oyun" id="oyun"><div class="baslik">Balıkçılık</div>
-        <canvas aria-label="Balık tutma minigame'i: balık halkanın içindeyken üstüne tıklayın"></canvas>
-        <div class="sayi">0 / 3</div><div class="sure"><i></i></div><div class="tost" role="status"></div></div>
-      <p class="ipucu" id="ipucu">Balığa tıkla: <b>halkanın içindeyken</b> sayılır.</p>
-      <div class="dugmeler"><button class="dugme" id="oyun-mod" type="button">Botu izle</button></div>
-    </div></div>
-</section>
-<section class="sayfa" id="ozellikler"><div class="kap"><h2>Özellikler</h2><p class="alt">Hepsi tek programda, her ayar kendi sayfasında.</p><h3 class='grup'>Balık tutma</h3><dl><div><dt>Tam otomatik döngü</dt><dd>Yem takma, olta atma, minigame ve sonucun okunması kendiliğinden; zırh değiştirerek animasyonu kısaltır.</dd></div><div><dt>Tek tuşla yem alma</dt><dd>Balıkçı dükkânını açıp "Şimdi al"a basın; istediğiniz sayıda solucanı alıp envantere dizer, işaretli eşyaları önce satar. Yem azalınca ve bitince Telegram'dan haber verir.</dd></div><div><dt>Balık filtresi</dt><dd>Hangi balıkların tutulacağını siz seçersiniz; istemedikleriniz oltadan bırakılır. Altın Ton Balığı her zaman tutulur.</dd></div><div><dt>Pişirme ve yere atma</dt><dd>Seçtiğiniz balıkları Kamp Ateşi'nde pişirir; envanter dolunca işaretli balıkları yere atar.</dd></div></dl><h3 class='grup'>Kendi başına çalışma</h3><dl><div><dt>Mola ve karakter değişimi</dt><dd>Belirli sürelerle mola verir, sıradaki karaktere geçer. Sürelere rastgele sapma eklenebilir.</dd></div><div><dt>İnsan gibi davranış</dt><dd>Ayarlanabilir hız, ara sıra duraksama, kısa AFK anları ve kamera hareketleri ile hep aynı ritimde çalışmaz.</dd></div><div><dt>Güvenlik önlemleri</dt><dd>Sohbette GM ya da "bot musun" sorusu görülünce, can azalınca veya bağlantı kopunca durur ve haber verir.</dd></div><div><dt>Canlı istatistik</dt><dd>Tutulan, kaçan, pişen balıklar ve türlere göre günlük sayaç.</dd></div></dl><h3 class='grup'>Uzaktan kontrol ve kolaylık</h3><dl><div><dt>Telegram ile uzaktan kontrol</dt><dd>Başlat, durdur, ekran görüntüsü, istatistik ve günlük rapor telefonunuza gelir.</dd></div><div><dt>Oyun içi sohbet</dt><dd>Size yazanlara yapay zekâ ile kısa, doğal cevaplar verir; mesajları Telegram'a iletir.</dd></div><div><dt>Mini pencere ve kısayollar</dt><dd>F5 başlat, F8 duraklat, F6 durdur; F10 ile oyunun yanında duran küçük pencere.</dd></div><div><dt>Otomatik güncelleme</dt><dd>Yeni sürüm çıkınca bot kendini günceller; ayarlarınız ve key'iniz korunur.</dd></div></dl></div></section>
-<section class="sayfa" id="goruntuler"><div class="kap"><h2>Görüntüler</h2><p class="alt">Programın kendi ekranları. Sayılar örnektir.</p><div class="galeri-ana">
-  <figure><div class="cerceve"><img loading="lazy" src="img/baliklar.jpg" width="1100" height="780" alt="Balık filtresi"></div><figcaption>Balıklar: tut, pişir, at seçimi</figcaption></figure>
-  <figure><div class="cerceve"><img loading="lazy" src="img/karakter.jpg" width="1100" height="780" alt="Hız ve karakter ayarları"></div><figcaption>Karakter: hız ve davranış</figcaption></figure>
-  <figure><div class="cerceve"><img loading="lazy" src="img/mola.jpg" width="1100" height="780" alt="Mola ekranı"></div><figcaption>Mola ekranı</figcaption></figure>
-  <figure><div class="cerceve"><img loading="lazy" src="img/ayarlar.jpg" width="1100" height="780" alt="Ayarlar"></div><figcaption>Ayarlar: yem ve pişirme</figcaption></figure>
-  <figure class="genis" id="video"><h2>Tanıtım videosu</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Df4wTTm9hTU" title="Poseidon tanıtım videosu" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure></div></div></section>
-<section class="sayfa" id="fiyatlar"><div class="kap">
-      <span class="kampanya">Kısa süreliğine kampanya</span>
-      <h2>Fiyatlar</h2>
-      <p class="alt">Süre, key ilk girildiği an başlar.</p>
-      <div class="fiyatlar">
-        <div class="kart paket">
-          <div class="sure">Aylık</div>
-          <div class="eski">2.000 TL</div>
-          <div class="tutar">1.500<small> TL</small></div>
-          <div class="gun">30 gün</div>
-          <div class="indirim">500 TL indirim</div><br>
-          <a class="dugme shopier" href="#">Kartla satın al</a><a class="havale telegram" href="#">Havale / EFT için Telegram</a>
+
+<!-- ================= YÜKLEME ================= -->
+<div id="loader">
+  <div class="in">
+    <img class="mark" src="favicon.ico" alt="Poseidon">
+    <div class="pct" id="pct">0</div>
+    <div class="cap">Olta atılıyor</div>
+  </div>
+</div>
+
+<!-- ================= ÜST BAR ================= -->
+<header>
+  <a class="logo" href="#ana" data-go="0">
+    <img src="favicon.ico" alt="">
+    POSEIDON <small>v1.60.3</small>
+  </a>
+  <nav id="topnav">
+    <button data-go="1">Botlar</button>
+    <button data-go="2">Özellikler</button>
+    <button data-go="3">Görüntüler</button>
+    <button data-go="4">Video</button>
+    <button data-go="5">Dene</button>
+    <button data-go="6">Fiyatlar</button>
+    <button data-go="7">Nasıl alınır</button>
+    <button data-go="8">SSS</button>
+  </nav>
+  <button class="dl-btn" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir</button>
+  <a class="buy" href="https://www.shopier.com/Poseidonbalik">Satın al</a>
+</header>
+
+<div id="dlm" role="dialog" aria-modal="true" aria-labelledby="dlm-t" hidden>
+  <div class="dlm-box">
+    <button class="dlm-x" data-close aria-label="Kapat">×</button>
+    <div class="dlm-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg></div>
+    <h3 id="dlm-t">Programı indir</h3>
+    <p>İndirme yalnızca key sahiplerine açık. Key'inizi girin, geçerliyse indirme hemen başlar.</p>
+    <form id="dlm-f" autocomplete="off">
+      <input id="dlm-k" name="key" placeholder="Key'inizi yapıştırın" spellcheck="false" required>
+      <button class="cta gold" type="submit"><span>Doğrula ve indir</span></button>
+    </form>
+    <div class="dlm-msg" id="dlm-msg" aria-live="polite"></div>
+    <div class="dlm-file"><b>Poseidon-Kurulum.zip</b><span>Windows 10 / 11 · ~60 MB</span></div>
+    <div class="dlm-alt">Key'iniz yok mu? <a href="#fiyatlar" data-close>Satın alın</a> · Key'inizi mi kaybettiniz? <a href="https://t.me/PoseidonDestekBot">@PoseidonDestekBot</a></div>
+  </div>
+</div>
+
+<div id="track">
+
+  <!-- ================= 1 · ANA ================= -->
+  <section class="panel hero" id="ana">
+    <div class="bg"></div>
+    <canvas id="sea"></canvas>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="eyebrow rv">Metin2 TR · Balık botu</div>
+      <h1><span class="l"><span>Oltayı</span></span><span class="l"><span class="g">POSEIDON</span></span><span class="l"><span>tutsun.</span></span></h1>
+      <p class="lead rv d2">Yemi takar, oltayı atar, balığı tutar. Oyunun belleğine dokunmaz; ekrana bakıp fare ve klavye ile, bir oyuncu gibi çalışır.</p>
+      <div class="ctas rv d3">
+        <a class="cta gold" href="https://t.me/PoseidonBalik">Telegram'dan satın al
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="cta card" href="https://www.shopier.com/Poseidonbalik">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="16" height="11" rx="2"/><path d="M2 8h16M5 12.5h4"/></svg>Kartla satın al</a>
+        <a class="cta line" href="#indir" data-dl>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir (Windows)</a>
+      </div>
+      <div class="promo rv d4"><b>KAMPANYA</b>Aylık <strong>1.500 TL</strong> · 1 gün ücretsiz deneme</div>
+    </div>
+    <div class="strip rv d4">
+      <div><b>3</b><span>bot tek programda</span></div>
+      <div><b>6</b><span>bilgisayara kadar</span></div>
+      <div><b>1 gün</b><span>ücretsiz deneme</span></div>
+      <div><b>7/24</b><span>Telegram'dan kontrol</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · BOTLAR ================= -->
+  <section class="panel" id="botlar">
+    <div class="bgnum">02</div>
+    <div class="bots-head">
+      <div><div class="eyebrow rv">Botlar</div><h2 class="rv">Tek program.<br><em>Tek key.</em></h2></div>
+      <p class="lead rv">Yeni botlar çıktıkça mevcut key'inize eklenir. Ayrı program kurmanız gerekmez.</p>
+    </div>
+    <div class="bots">
+      <article class="bot fi">
+        <div class="scene sc-fish"><span class="live">● CANLI <b>v1.60.3</b></span></div>
+        <span class="st ok"><i></i>Yayında</span><span class="no">01</span>
+        <div class="info">
+          <span class="n">Bugün kullanabilirsiniz</span>
+          <h3>Balık <span>botu</span></h3>
+          <div class="tags"><span>Otomatik döngü</span><span>Balık filtresi</span><span>Telegram</span></div>
+          <a class="act" href="https://t.me/PoseidonBalik" style="margin-top:14px">Satın al <span>→</span></a>
         </div>
-        <div class="kart paket one">
-          <span class="rozet">En çok tercih edilen</span>
-          <div class="sure">3 aylık</div>
-          <div class="eski">5.500 TL</div>
-          <div class="tutar">4.000<small> TL</small></div>
-          <div class="gun">90 gün · ayda yalnızca ~1.333 TL</div>
-          <div class="indirim">1.500 TL indirim</div><br>
-          <a class="dugme ana shopier" href="#">Kartla satın al</a><a class="havale telegram" href="#">Havale / EFT için Telegram</a>
+        <div class="sheen"></div>
+      </article>
+
+      <article class="bot en">
+        <div class="scene sc-en">
+          <div class="inv"><img src="img/enerji-envanter.webp" alt="Enerji parçalarıyla dolu envanter" draggable="false"><i class="scan"></i></div>
+          <i class="spark" style="left:30%;bottom:20%"></i><i class="spark" style="left:62%;bottom:26%;animation-delay:.8s"></i><i class="spark" style="left:48%;bottom:14%;animation-delay:1.6s"></i><i class="spark" style="left:72%;bottom:18%;animation-delay:2.2s"></i>
         </div>
-        <div class="kart paket">
-          <div class="sure">Sınırsız</div>
-          <div class="eski"></div>
-          <div class="tutar">6.000<small> TL</small></div>
-          <div class="gun">Süresiz · tek seferlik ödeme · 1 bilgisayar</div>
-          <div class="indirim altin">Bir kere öde, hep kullan</div><br>
-          <a class="dugme shopier" href="#">Kartla satın al</a><a class="havale telegram" href="#">Havale / EFT için Telegram</a>
+        <span class="st ok"><i></i>Yayında</span><span class="no">02</span>
+        <div class="info">
+          <span class="n">Ek modül</span>
+          <h3>Enerji <span>parçası</span></h3>
+          <div class="tags"><span>Aynı program</span><span>Key'e eklenir</span></div>
+          <a class="act" href="https://t.me/PoseidonBalik" style="margin-top:14px">Key'ime ekle <span>→</span></a>
+        </div>
+        <div class="sheen"></div>
+      </article>
+
+      <article class="bot ef">
+        <div class="scene sc-ef">
+          <div class="spin3d" id="spin3d" aria-label="Kostümü döndürmek için sürükleyin">
+            <div class="card3d" id="card3d">
+              <div class="face front"><img src="img/kostum.webp" alt="Altın Kaplı Asalet kostümü" draggable="false"></div>
+              <div class="face back"><img src="favicon.ico" alt="" draggable="false"><b>POSEIDON</b><small>Kostüm efsun</small></div>
+              <i class="edge e1"></i><i class="edge e2"></i>
+            </div>
+            <div class="floor"></div>
+          </div>
+          <span class="drag-hint">↔ Sürükle, döndür</span>
+          <svg class="runes" viewBox="0 0 200 200"><g fill="none" stroke="#e2c6ff">
+            <g class="r1"><circle cx="100" cy="100" r="78" stroke-width="1.2"/><circle cx="100" cy="100" r="70" stroke-width=".6" stroke-dasharray="3 6"/>
+              <path d="M100 22l8 14h-16zM100 178l-8-14h16zM22 100l14-8v16zM178 100l-14 8v-16z" fill="#c58bff"/></g>
+            <g class="r2"><path d="M100 40l52 90H48z" stroke-width="1.2"/><path d="M100 160L48 70h104z" stroke-width="1.2"/></g>
+            <circle cx="100" cy="100" r="14" fill="#c58bff55" stroke-width="1.5"/></g></svg>
+        </div>
+        <span class="st ts"><i></i>Test</span><span class="no">03</span>
+        <div class="info">
+          <span class="n">Geliştirildi, test aşamasında</span>
+          <h3>Kostüm <span>efsun</span></h3>
+          <div class="tags"><span>Ek modül</span><span>Yakında key'e</span></div>
+          <a class="act" href="https://t.me/PoseidonTopluluk" style="margin-top:14px">Haber al <span>→</span></a>
+        </div>
+        <div class="sheen"></div>
+      </article>
+
+      <article class="bot pv">
+        <div class="scene sc-pv">
+          <svg viewBox="0 0 200 160"><g stroke="#ffb3b3" stroke-width="2" fill="#ff5a5a30" stroke-linejoin="round">
+            <path d="M40 20l84 84-8 8-84-84-4-12z"/><path d="M160 20l-84 84 8 8 84-84 4-12z"/>
+            <path d="M104 96l20 20-6 6-20-20zM96 96l-20 20 6 6 20-20z" fill="#ff5a5a70"/>
+            <path d="M126 118l14 14-6 6-14-14zM74 118l-14 14 6 6 14-14z"/></g></svg>
+          <div class="duel">
+            <div class="hp me"><small>SEN</small><b><i></i></b></div>
+            <span class="vs">VS</span>
+            <div class="hp foe"><small>RAKİP</small><b><i></i></b></div>
+          </div>
+          <span class="dmg d1">-2.481</span><span class="dmg d2 crit">KRİTİK -5.902</span><span class="dmg d3">-1.744</span><span class="dmg d4">-3.120</span>
+          <span class="dmg hit h1">-612</span>
+          <span class="ko">K.O.</span>
+          <span class="stamp">YAKINDA</span>
+        </div>
+        <span class="st dv"><i></i>Geliştiriliyor</span><span class="no">04</span>
+        <div class="info">
+          <span class="n">Topluluk grubunda duyurulacak</span>
+          <h3>PvP <span>botu</span></h3>
+          <div class="tags"><span>Geliştiriliyor</span><span>Duyuru: Telegram</span></div>
+          <a class="act" href="https://t.me/PoseidonTopluluk" style="margin-top:14px">Topluluğa katıl <span>→</span></a>
+        </div>
+        <div class="sheen"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 3 · ÖZELLİKLER ================= -->
+  <section class="panel" id="ozellikler">
+    <div class="bgnum">03</div>
+    <div class="feat-wrap">
+      <div class="feat-head">
+        <div><div class="eyebrow rv">Özellikler</div><h2 class="rv">Hepsi tek <em>programda.</em></h2></div>
+        <p class="lead rv">Her ayar kendi sayfasında.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="fcol rv d1">
+          <h4>Balık tutma</h4>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3h-3"/></svg><div><b>Tam otomatik döngü</b><span>Yem, olta, minigame ve sonuç kendiliğinden; zırh değiştirerek animasyonu kısaltır.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14l-1.5 10h-11zM7 9V5a3 3 0 0 1 6 0v4"/></svg><div><b>Tek tuşla yem alma</b><span>“Şimdi al”a basın; solucanı alır, işaretli eşyaları önce satar.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h14l-5 7v5l-4 1v-6z"/></svg><div><b>Balık filtresi</b><span>İstemedikleriniz bırakılır. Altın Ton Balığı her zaman tutulur.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2c2 4 6 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2 3 3z"/></svg><div><b>Pişirme ve yere atma</b><span>Kamp Ateşi'nde pişirir; envanter dolunca işaretlileri atar.</span></div></div>
+        </div>
+        <div class="fcol rv d2">
+          <h4>Kendi başına</h4>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg><div><b>Mola ve karakter değişimi</b><span>Mola verir, sıradaki karaktere geçer; sürelere rastgele sapma.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10h3l2-5 3 10 2-6 2 3h4"/></svg><div><b>İnsan gibi davranış</b><span>Değişken hız, duraksama, kısa AFK ve kamera hareketleri.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V5z"/><path d="M7 10l2 2 4-4"/></svg><div><b>Güvenlik önlemleri</b><span>GM, “bot musun”, can azalması ya da kopmada durur, haber verir.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/></svg><div><b>Canlı istatistik</b><span>Tutulan, kaçan, pişen; türlere göre günlük sayaç.</span></div></div>
+        </div>
+        <div class="fcol rv d3">
+          <h4>Uzaktan kontrol</h4>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l16-6-3 15-5-4-3 3v-5l8-6"/></svg><div><b>Telegram ile kontrol</b><span>Başlat, durdur, ekran görüntüsü, istatistik, günlük rapor.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h14v9H8l-4 3v-3H3z"/></svg><div><b>Oyun içi sohbet</b><span>Yapay zekâ ile kısa, doğal cevaplar; mesajları Telegram'a iletir.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="16" height="10" rx="2"/><path d="M5 9h1M8 9h1M11 9h1M14 9h1M6 12h8"/></svg><div><b>Mini pencere ve kısayollar</b><span>F5 başlat · F8 duraklat · F6 durdur · F10 mini pencere.</span></div></div>
+          <div class="f"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10a6 6 0 0 1 10-4.5L16 7M16 3v4h-4M16 10a6 6 0 0 1-10 4.5L4 13M4 17v-4h4"/></svg><div><b>Otomatik güncelleme</b><span>Kendini günceller; ayarlar ve key korunur.</span></div></div>
         </div>
       </div>
-      <p class="pc-not">Aylık ve 3 aylık pakette <b>1 key en fazla 6 bilgisayarda</b> çalışır. Sınırsız paket <b>1 bilgisayar</b> içindir. Daha fazla bilgisayar için ikinci bir lisans alınması gerekir.</p>
-      <p class="pc-not">Fiyatlar havale / EFT içindir. Kartla ödeme <a class="destek shopier" href="#">Shopier</a> üzerinden yapılır ve ödeme kuruluşunun hizmet bedeli eklenir: Aylık 1.620 TL · 3 aylık 4.310 TL · Sınırsız 6.500 TL.</p>
-    <h2 id="firsatlar">Fırsatlar</h2>
-      
-      <p class="alt">Önce dene, sonra arkadaşlarını getir, kazan.</p>
-      <div class="firsat">
-        <div class="kart">
-          <h3>Ücretsiz deneme</h3>
-          <div class="buyuk">1 gün ücretsiz key</div>
-          <p><a class="destek" href="#video">Videomuzdan</a> geldiyseniz Telegram'dan yazın; botu 1 gün boyunca ücretsiz deneyin, beğenirseniz paket alın.</p>
-          <a class="dugme ana telegram" href="#">Deneme key'i iste</a>
+    </div>
+  </section>
+
+  <!-- ================= 4 · GÖRÜNTÜLER ================= -->
+  <section class="panel" id="goruntuler">
+    <div class="bgnum">04</div>
+    <div class="eyebrow rv">Görüntüler</div>
+    <h2 class="rv">Programdan <em>kareler.</em></h2>
+    <div class="shots rv d2">
+      <div class="stage" id="stage"><div class="cap" id="scap"></div></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5 · VİDEO ================= -->
+  <section class="panel" id="video">
+    <div class="bgnum">05</div>
+    <div class="vid-wrap">
+      <div>
+        <div class="eyebrow rv">Video</div>
+        <h2 class="rv">Çalışırken<br><em>izle.</em></h2>
+        <p class="lead rv">Kurmadan önce botun oyunda nasıl çalıştığını görün: yem, olta, minigame ve sonuç, baştan sona.</p>
+        <div class="ctas rv d3">
+          <a class="cta line" href="https://www.youtube.com/watch?v=Df4wTTm9hTU" target="_blank" rel="noopener">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M19 6.2a2.5 2.5 0 0 0-1.8-1.8C15.7 4 10 4 10 4s-5.7 0-7.2.4A2.5 2.5 0 0 0 1 6.2 26 26 0 0 0 .6 10 26 26 0 0 0 1 13.8a2.5 2.5 0 0 0 1.8 1.8C4.3 16 10 16 10 16s5.7 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-3.8 26 26 0 0 0-.4-3.8zM8 12.5v-5L12.5 10z"/></svg>YouTube'da aç</a>
         </div>
-        <div class="kart">
-          <h3>Arkadaşını getir</h3>
-          <div class="buyuk">Her arkadaşa +1 hafta</div>
-          <p>Getirdiğiniz her kişi aylık (veya daha uzun) paket aldığında, size 1 hafta ücretsiz key süresi eklenir. Ne kadar çok kişi, o kadar çok hafta.</p>
-          <a class="dugme telegram" href="#">Telegram'dan bilgi al</a>
+        <p class="vnote rv d4">Videomuzdan geldiyseniz Telegram'dan yazın: <a href="https://t.me/PoseidonBalik">1 gün ücretsiz deneme</a>.</p>
+      </div>
+      <button class="player rv d2" id="player" data-id="Df4wTTm9hTU" aria-label="Poseidon tanıtım videosunu oynat">
+        <img src="https://i.ytimg.com/vi/Df4wTTm9hTU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Df4wTTm9hTU/hqdefault.jpg'" alt="">
+        <span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vt">Poseidon tanıtım videosu</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= 6 · DENE ================= -->
+  <section class="panel" id="dene">
+    <div class="bgnum">06</div>
+    <div class="play">
+      <div>
+        <div class="eyebrow rv">Kendin dene</div>
+        <h2 class="rv">Sen kaç<br>balık <em>tutarsın?</em></h2>
+        <p class="lead rv">Balık halkanın içindeyken üstüne tıkla; 3 isabet bir balık eder. Sonra “Botu izle”ye bas, farkı gör.</p>
+        <div class="score rv d2">
+          <div><small>Sen</small><b id="g-you">0 / 0</b></div>
+          <div class="p"><small>POSEIDON</small><b id="g-bot">0 / 0</b></div>
         </div>
+        <div class="hits rv d3" id="hits"><i></i><i></i><i></i></div>
+        <p class="gmsg rv d3" id="g-msg">Balığa tıkla: halkanın içindeyken sayılır.</p>
+        <button class="cta gold rv d4" id="g-btn" style="margin-top:16px">Botu izle</button>
       </div>
-    </div></section>
-<section class="sayfa" id="nasil"><div class="kap">
-      <h2>Nasıl satın alınır?</h2>
-      <p class="alt">Kartla ya da havale / EFT ile alabilirsiniz.</p>
-      <div class="adimlar">
-        <div class="kart adim"><h3>Kartla ödeyin</h3><p><a class="destek shopier" href="#">Shopier dükkanımızdan</a> paketi seçip kartla ödeyin.</p></div>
-        <div class="kart adim"><h3>ya da havale / EFT</h3><p><a class="destek telegram" href="#">Telegram'dan yazın</a>, ödeme bilgilerini iletelim. Açıklamaya Telegram kullanıcı adınızı yazın, dekontu gönderin.</p></div>
-        <div class="kart adim"><h3>Key'iniz gelsin</h3><p>Ödemeden sonra Telegram'dan sipariş numaranızla ya da dekontla yazın; key'iniz hemen gönderilir.</p></div>
-        <div class="kart adim"><h3>İndirip başlayın</h3><p><a href="https://github.com/Aren80/poseidon-surum/releases/download/poseidon-guncel/Poseidon-Kurulum.zip">Poseidon kurulum paketini</a> (~60 MB) indirin, bir klasöre çıkarın, Poseidon klasöründeki Poseidon.exe'yi açın. İlk açılışta en son sürüm kendiliğinden kurulur; sonra key'i girin. Klasörde yalnızca Poseidon.exe görünür; botu her zaman onunla açın.</p></div>
+      <div class="pond rv d2"><canvas id="cv" width="900" height="900"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ================= 6 · FİYATLAR ================= -->
+  <section class="panel" id="fiyatlar">
+    <div class="bgnum">07</div>
+    <div class="eyebrow rv">Fiyatlar · kısa süreliğine kampanya</div>
+    <h2 class="rv">Paketini <em>seç.</em></h2>
+    <div class="plans">
+      <div class="plan rv d1">
+        <h3>Aylık</h3>
+        <div class="pr">1.500<small>TL</small></div>
+        <div class="was"><s>2.000 TL</s><em>500 TL indirim</em></div>
+        <ul><li>Süre<b>30 gün</b></li><li>Bilgisayar<b>6'ya kadar</b></li><li>Kartla<b>1.620 TL</b></li></ul>
+        <a class="go" href="https://www.shopier.com/Poseidonbalik">Kartla satın al</a>
+        <a class="alt" href="https://t.me/PoseidonBalik">Havale / EFT için Telegram</a>
       </div>
-    </div></section>
-<section class="sayfa" id="sss"><div class="kap">
-      <h2>Sık sorulan sorular</h2>
-      
-      <details open><summary>Kurulum ya da ayar sorum var, nereye sorayım?</summary><p>Telegram'daki <a class="destek" href="https://t.me/PoseidonDestekBot" target="_blank" rel="noopener">@PoseidonDestekBot</a> destek botumuza yazın; kurulum ve ayar sorularını (ör. "3 karakteri sırayla nasıl tuttururum?") hemen cevaplar. Cevabını bilmediği sorular ve lisans, key, ödeme konuları destek ekibine iletilir.</p></details>
-<details><summary>Diğer kullanıcılarla nerede konuşabilirim?</summary><p>Telegram'daki <a class="destek" href="https://t.me/PoseidonTopluluk" target="_blank" rel="noopener">Poseidon Topluluk</a> grubumuza katılın. Duyurular konusunda yeni sürümleri paylaşıyoruz; Sohbet ve Av Paylaşımı konularında diğer kullanıcılarla konuşabilir, yakaladıklarınızı paylaşabilirsiniz.</p></details>
-      <details><summary>Neler gerekiyor?</summary><p>Windows 10 ya da 11 ve Metin2 istemcisi. Ekstra program kurmanız gerekmez; güncellemeler kendiliğinden indirilip kurulur. Oyun penceresinin 800×600 boyutta ve ekranda görünür olması önerilir.</p></details>
-      <details><summary>Key'i başka bilgisayarda kullanabilir miyim?</summary><p>Evet. Aylık ve 3 aylık pakette bir key en fazla 6 bilgisayarda çalışır; sınırsız paket 1 bilgisayar içindir. Daha fazlası için ikinci bir lisans almanız gerekir. Bilgisayar değiştirirseniz Telegram'dan yazın.</p></details>
-      <details><summary>Güncellemeler ücretli mi?</summary><p>Hayır. Key süreniz boyunca çıkan tüm güncellemeler ücretsizdir ve bot kendini otomatik günceller.</p></details>
-      <details><summary>Bot açıkken bilgisayarı kullanabilir miyim?</summary><p>Bot fare ve klavyeyi kullandığı için çalışırken bilgisayarı kullanmamanız önerilir. Duraklat (F8) ile istediğiniz an araya girebilirsiniz.</p></details>
-      <details><summary>Hangi bilgiler saklanıyor?</summary><p>Destek ve itirazlar için botun çalışma saatleri, çalışma süresi ve balık sayıları (tutulan, kaçan, geçilen, pişen) bilgisayar adıyla birlikte lisans sunucusunda 6 ay saklanır. Karakter adı, oyun şifresi, sohbet ve ekran görüntüsü lisans sunucusuna gönderilmez.</p></details>
-      <details class="uyari"><summary>Ban riski var mı?</summary><p>Evet. Botlar oyunun kullanım şartlarına aykırıdır ve hesabınızın kapatılmasına yol açabilir. Bot riskleri azaltan önlemler içerir, ancak ban olmayacağı garanti edilemez. Kullanım riski tamamen kullanıcıya aittir; ban nedeniyle iade yapılmaz.</p></details>
-      <details><summary>İade var mı?</summary><p>Key bilgisayara bağlandıktan sonra iade yapılmaz. Satın almadan önce sorularınızı Telegram'dan sorabilirsiniz.</p></details>
-    </div></section>
-</main>
-<footer><div class="kap"><p>Kurulum ve ayar soruları: <a href="https://t.me/PoseidonDestekBot" target="_blank" rel="noopener">@PoseidonDestekBot</a> · Topluluk grubu: <a href="https://t.me/PoseidonTopluluk" target="_blank" rel="noopener">@PoseidonTopluluk</a></p>Poseidon bağımsız bir projedir; Metin2, Gameforge ya da Webzen ile bir bağlantısı yoktur. Metin2 adı sahiplerine aittir. Botun kullanımından doğan tüm sorumluluk kullanıcıya aittir.</div></footer>
+      <div class="plan hl rv d2">
+        <span class="tag">En çok tercih edilen</span>
+        <h3>3 aylık</h3>
+        <div class="pr">4.000<small>TL</small></div>
+        <div class="was"><s>5.500 TL</s><em>1.500 TL indirim</em></div>
+        <ul><li>Süre<b>90 gün · ayda ~1.333 TL</b></li><li>Bilgisayar<b>6'ya kadar</b></li><li>Kartla<b>4.310 TL</b></li></ul>
+        <a class="go" href="https://www.shopier.com/Poseidonbalik">Kartla satın al</a>
+        <a class="alt" href="https://t.me/PoseidonBalik">Havale / EFT için Telegram</a>
+      </div>
+      <div class="plan rv d3">
+        <h3>Sınırsız</h3>
+        <div class="pr">6.000<small>TL</small></div>
+        <div class="was">Bir kere öde, hep kullan</div>
+        <ul><li>Süre<b>Süresiz</b></li><li>Bilgisayar<b>1</b></li><li>Kartla<b>6.500 TL</b></li></ul>
+        <a class="go" href="https://www.shopier.com/Poseidonbalik">Kartla satın al</a>
+        <a class="alt" href="https://t.me/PoseidonBalik">Havale / EFT için Telegram</a>
+      </div>
+    </div>
+    <div class="perks rv d4">
+      <div class="perk"><b>1 GÜN</b>Ücretsiz deneme — videomuzdan geldiyseniz yazın<a href="https://t.me/PoseidonBalik">İste →</a></div>
+      <div class="perk"><b>+1 HAFTA</b>Getirdiğiniz her arkadaş paket aldığında<a href="https://t.me/PoseidonBalik">Bilgi →</a></div>
+    </div>
+    <p class="fine rv d4">Süre, key ilk girildiği an başlar. Fiyatlar havale / EFT içindir; kartla ödemede aradaki fark ödeme kuruluşunun hizmet bedelidir. Sınırsız paket 1 bilgisayar içindir.</p>
+  </section>
+
+  <!-- ================= 7 · NASIL ================= -->
+  <section class="panel" id="nasil">
+    <div class="bgnum">08</div>
+    <div class="eyebrow rv">Nasıl alınır</div>
+    <h2 class="rv">Dört adımda<br><em>balıkta.</em></h2>
+    <div class="how">
+      <div class="step rv d1"><div class="num">01</div><h3>Ödeyin</h3><p>Kartla: Shopier dükkanımızdan. Havale / EFT: Telegram'dan yazın, açıklamaya kullanıcı adınızı yazıp dekontu gönderin.</p></div>
+      <div class="step rv d2"><div class="num">02</div><h3>Key'iniz gelsin</h3><p>Sipariş numaranız ya da dekontla Telegram'dan yazın; key'iniz hemen gönderilir.</p></div>
+      <div class="step rv d3"><div class="num">03</div><h3>İndirip kurun</h3><p>Paketi (~60 MB) bir klasöre çıkarın, Poseidon.exe'yi açın. İlk açılışta son sürüm kendiliğinden kurulur.</p></div>
+      <div class="step rv d4"><div class="num">04</div><h3>Key'i girin, F5</h3><p>Key'inizi girin, ayarlarınızı yapın ve F5 ile başlatın. Telegram'dan uzaktan izleyin.</p></div>
+    </div>
+    <div class="dlbar rv d4">
+      <div><b>Poseidon-Kurulum.zip</b><span>Windows 10 / 11 · ~60 MB · ekstra program gerekmez</span></div>
+      <a class="cta gold" style="padding:14px 24px" href="#indir" data-dl>İndir</a>
+    </div>
+  </section>
+
+  <!-- ================= 8 · SSS ================= -->
+  <section class="panel" id="sss">
+    <div class="bgnum">09</div>
+    <div class="eyebrow rv">SSS</div>
+    <h2 class="rv">Aklına <em>takılan.</em></h2>
+    <div class="faq rv d2">
+      <ul id="qs" data-scroll></ul>
+      <div class="ans" id="ans" data-scroll></div>
+    </div>
+    <p class="legal">Poseidon bağımsız bir projedir; Metin2, Gameforge ya da Webzen ile bir bağlantısı yoktur. Metin2 adı sahiplerine aittir. Botun kullanımından doğan tüm sorumluluk kullanıcıya aittir. · Destek: <a href="https://t.me/PoseidonDestekBot">@PoseidonDestekBot</a> · Topluluk: <a href="https://t.me/PoseidonTopluluk">@PoseidonTopluluk</a></p>
+  </section>
+</div>
+
+<!-- ================= ALT KONTROL ================= -->
+<div class="hud">
+  <div class="count"><b id="cur">01</b> / <span id="tot">09</span></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="hint" id="hint"><i></i>KAYDIR</div>
+  <div class="arrows">
+    <button id="prev" aria-label="Önceki"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-6 6 6 6"/></svg></button>
+    <button id="next" aria-label="Sonraki"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
 <script>
-  // Sekmeler: adresteki #ad açılan sayfadır; sayfa içi bir yer verilirse (#video) onun sekmesi açılır.
-  (() => {
-    const sayfalar = [...document.querySelectorAll(".sayfa")];
-    const ac = () => {
-      const hedef = document.getElementById(location.hash.slice(1)) || sayfalar[0];
-      const sayfa = hedef.closest(".sayfa") || sayfalar[0];
-      sayfalar.forEach(s => s.classList.toggle("acik", s === sayfa));
-      document.querySelectorAll("nav a").forEach(a => {
-        if (a.dataset.sekme === sayfa.id) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "center" }); }
-        else a.removeAttribute("aria-current");
-      });
-      if (hedef === sayfa) scrollTo(0, 0); else hedef.scrollIntoView();
-    };
-    addEventListener("hashchange", ac); ac();
-  })();
+const IMG = 'img/';
 
-  // Efektler: fiyat kartları kayarak gelir ve fiyatlar sayarak yerine oturur; kart ışığı fareyi izler;
-  // telefonda menü alttan açılır.
-  (() => {
-    const az = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const kartlar = [...document.querySelectorAll(".paket")];
-    const tutarlar = kartlar.map(k => {
-      const d = k.querySelector(".tutar");
-      const n = d && [...d.childNodes].find(c => c.nodeType === 3 && /\d/.test(c.nodeValue));
-      return n ? { n, hedef: +n.nodeValue.replace(/\D/g, ""), yazi: n.nodeValue } : null;
-    });
-    const say = s => {
-      const t0 = performance.now();
-      (function adim(t) {
-        const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
-        s.n.nodeValue = p < 1 ? Math.round(s.hedef * e).toLocaleString("tr-TR") : s.yazi;
-        if (p < 1) requestAnimationFrame(adim);
-      })(t0);
-    };
-    const kutu = document.querySelector(".fiyatlar");
-    if (!az && kutu && "IntersectionObserver" in window) {
-      document.documentElement.classList.add("efekt");
-      kartlar.forEach(k => k.classList.add("gizli"));
-      new IntersectionObserver(es => {
-        es.forEach(e => {
-          if (!e.isIntersecting) { kartlar.forEach(k => k.classList.add("gizli")); return; }
-          kartlar.forEach((k, i) => setTimeout(() => {
-            k.classList.add("gel"); k.classList.remove("gizli");
-            if (tutarlar[i]) say(tutarlar[i]);
-          }, 100 + i * 140));
-        });
-      }, { threshold: 0.2 }).observe(kutu);
-    }
-    kartlar.forEach(k => k.addEventListener("pointermove", e => {
-      const r = k.getBoundingClientRect();
-      k.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      k.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }));
+/* ================= YÜKLEME ================= */
+(() => {
+  const L = document.getElementById('loader'), P = document.getElementById('pct');
+  let p = 0;
+  const t = setInterval(() => {
+    p = Math.min(100, p + Math.ceil(Math.random()*9));
+    P.textContent = p;
+    if (p >= 100) { clearInterval(t); Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => { L.classList.add('done'); window.dispatchEvent(new Event('ready')); setTimeout(() => L.remove(), 1350); }, 250)); }
+  }, 45);
+})();
 
-    const dugme = document.querySelector(".menu-btn");
-    if (!dugme) return;
-    const perde = document.createElement("div"); perde.className = "perde";
-    const cek = document.createElement("div"); cek.className = "cekmece";
-    cek.setAttribute("role", "dialog"); cek.setAttribute("aria-label", "Menü");
-    cek.innerHTML = '<div class="tutamac"></div>';
-    document.querySelectorAll("nav a").forEach(a => cek.appendChild(a.cloneNode(true)));
-    document.body.append(perde, cek);
-    const ac = v => {
-      cek.classList.toggle("acik", v); perde.classList.toggle("acik", v);
-      dugme.setAttribute("aria-expanded", v);
-      if (v) cek.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", location.hash.slice(1) === a.dataset.sekme));
-    };
-    dugme.onclick = () => ac(true);
-    perde.onclick = () => ac(false);
-    cek.addEventListener("click", e => { if (e.target.closest("a")) ac(false); });
-    addEventListener("keydown", e => { if (e.key === "Escape") ac(false); });
-    let y0 = null;
-    cek.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
-    cek.addEventListener("touchmove", e => { if (y0 !== null && e.touches[0].clientY - y0 > 60) { ac(false); y0 = null; } }, { passive: true });
-  })();
-</script>
-<script>
-  // Telegram kullanıcı adınızı yalnızca burada değiştirin (başında @ olmadan).
-  const TELEGRAM = "PoseidonBalik";
-  // Shopier dükkanı (kartla ödeme).
-  const SHOPIER = "https://www.shopier.com/Poseidonbalik";
-  document.querySelectorAll("a.shopier").forEach(a => {
-    a.href = SHOPIER;
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-  document.querySelectorAll("a.telegram").forEach(a => {
-    a.href = "https://t.me/" + TELEGRAM;
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
+/* ================= YATAY PANELLER ================= */
+(() => {
+  const track = document.getElementById('track');
+  const panels = [...document.querySelectorAll('.panel')];
+  const ids = panels.map(p => p.id);
+  const N = panels.length;
+  document.getElementById('tot').textContent = String(N).padStart(2,'0');
+  const nav = document.querySelectorAll('[data-go]');
+  const cur = document.getElementById('cur'), bar = document.getElementById('bar');
+  const prev = document.getElementById('prev'), next = document.getElementById('next'), hint = document.getElementById('hint');
+  const narrow = () => matchMedia('(max-width:900px), (max-height:620px)').matches;
+  let i = Math.max(0, ids.indexOf(location.hash.slice(1))), lock = false;
 
-  /* Giriş minigame'i: oyundaki Balıkçılık penceresinin sade benzeri. Balık suda dolaşır;
-     beyaz halkanın içindeyken balığa tıklanırsa isabet, 3 isabet bir balık, süre bitince kaçar.
-     "Botu izle"de kırmızı nişangâh (Poseidon) balığı izleyip halkadayken vurur. */
-  class Minigame {
-    constructor(kok, olay) {
-      this.cv = kok.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
-      this.sayiEl = kok.querySelector(".sayi"); this.sureEl = kok.querySelector(".sure i"); this.tostEl = kok.querySelector(".tost");
-      this.bot = false; this.olay = olay; this.gorunur = true;
-      this.az = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      this.boyut(); new ResizeObserver(() => this.boyut()).observe(this.cv);
-      new IntersectionObserver(g => { this.gorunur = g[0].isIntersecting; }).observe(kok);
-      this.cv.addEventListener("pointerdown", e => { if (!this.bot) this.tikla(e); });
-      this.halkalar = []; this.yeni(); this.son = performance.now();
-      const dongu = t => { const dt = Math.min(.05, (t - this.son) / 1000); this.son = t;
-        if (this.gorunur && !document.hidden) { this.adim(dt); this.ciz(); } requestAnimationFrame(dongu); };
-      requestAnimationFrame(dongu);
-    }
-    boyut() { const r = this.cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-      this.cv.width = Math.max(1, r.width * d); this.cv.height = Math.max(1, r.height * d); this.W = r.width; this.H = r.height; this.d = d; }
-    yeni() { this.isabet = 0; this.sure = 1; this.bekle = 0; this.botSonraki = .6;
-      this.f = { x: this.W * .25, y: this.H * .3, a: 0, hiz: 70 + Math.random() * 30, hedef: null };
-      this.nisan = { x: this.W * .8, y: this.H * .8 }; this.sayiEl.textContent = "0 / 3"; }
-    get halka() { return { x: this.W / 2, y: this.H * .47, r: Math.min(this.W, this.H) * .27 }; }
-    icinde() { const h = this.halka; return Math.hypot(this.f.x - h.x, this.f.y - h.y) < h.r; }
-    tost(m, kotu) { this.tostEl.textContent = m; this.tostEl.classList.toggle("kotu", !!kotu); this.tostEl.classList.add("gor");
-      clearTimeout(this.tt); this.tt = setTimeout(() => this.tostEl.classList.remove("gor"), 900); }
-    vur(x, y) {
-      const iyi = Math.hypot(x - this.f.x, y - this.f.y) < 26 && this.icinde();
-      this.halkalar.push({ x, y, t: 0, iyi });
-      if (!iyi) return;
-      this.isabet++; this.sayiEl.textContent = `${this.isabet} / 3`; this.f.hedef = null; this.f.hiz += 25;
-      if (this.isabet >= 3) { this.tost("Balık tutuldu!"); this.olay("tutuldu"); this.bekle = 1.1; }
-    }
-    tikla(e) { this.tiklandi = true; if (this.bekle > 0) return; const r = this.cv.getBoundingClientRect(); this.vur(e.clientX - r.left, e.clientY - r.top); }
-    adim(dt) {
-      if (this.az) dt *= .35;
-      if (this.bekle > 0) { this.bekle -= dt; if (this.bekle <= 0) this.yeni(); }
-      else { this.sure -= dt / (this.bot ? 9 : 7);
-        if (this.sure <= 0) { this.sure = 0; this.tost("Balık kaçtı", true); this.olay("kacti"); this.bekle = 1.1; } }
-      this.sureEl.style.transform = `scaleX(${Math.max(0, this.sure)})`;
-      const f = this.f, m = 24;
-      if (!f.hedef || Math.hypot(f.hedef.x - f.x, f.hedef.y - f.y) < 12)
-        f.hedef = { x: m + Math.random() * (this.W - 2 * m), y: m + Math.random() * (this.H - 2 * m - 30) };
-      let fark = Math.atan2(f.hedef.y - f.y, f.hedef.x - f.x) - f.a;
-      fark = Math.atan2(Math.sin(fark), Math.cos(fark)); f.a += fark * Math.min(1, dt * 4);
-      f.x += Math.cos(f.a) * f.hiz * dt; f.y += Math.sin(f.a) * f.hiz * dt;
-      if (this.bot) {
-        const n = this.nisan, ox = f.x + Math.cos(f.a) * f.hiz * .12, oy = f.y + Math.sin(f.a) * f.hiz * .12;
-        n.x += (ox - n.x) * Math.min(1, dt * 9); n.y += (oy - n.y) * Math.min(1, dt * 9);
-        this.botSonraki -= dt;
-        if (this.bekle <= 0 && this.botSonraki <= 0 && this.icinde() && Math.hypot(n.x - f.x, n.y - f.y) < 14) {
-          this.vur(n.x, n.y); this.botSonraki = .45; }
+  const go = (k, push = true) => {
+    k = Math.max(0, Math.min(N-1, k));
+    i = k;
+    if (narrow()) { panels[k].scrollIntoView({behavior:'smooth'}); return; }
+    track.style.transform = `translateX(${-k*100}vw)`;
+    panels.forEach((p, j) => p.classList.toggle('act', j === k));
+    document.querySelectorAll('#topnav button').forEach(b => b.classList.toggle('on', +b.dataset.go === k));
+    cur.textContent = String(k+1).padStart(2,'0');
+    bar.style.width = ((k+1)/N*100) + '%';
+    prev.disabled = k === 0; next.disabled = k === N-1;
+    hint.style.opacity = k === 0 ? 1 : 0;
+    if (push) history.replaceState(null, '', '#' + ids[k]);
+    lock = true; setTimeout(() => lock = false, 950);
+  };
+  nav.forEach(b => b.addEventListener('click', e => { e.preventDefault(); go(+b.dataset.go); }));
+  prev.onclick = () => go(i-1); next.onclick = () => go(i+1);
+
+  // içinde kaydırılabilir alan varsa önce o kaysın
+  const canScroll = (el, dy) => {
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (el.hasAttribute && el.hasAttribute('data-scroll') && el.scrollHeight > el.clientHeight + 2) {
+        if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+        if (dy < 0 && el.scrollTop > 0) return true;
       }
-      this.halkalar.forEach(h => h.t += dt); this.halkalar = this.halkalar.filter(h => h.t < .6);
     }
-    ciz() {
-      const c = this.ctx, W = this.W, H = this.H, t = performance.now() / 1000;
-      c.setTransform(this.d, 0, 0, this.d, 0, 0);
-      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1c8fd6"); g.addColorStop(1, "#0a5fa6");
-      c.fillStyle = g; c.fillRect(0, 0, W, H);
-      c.strokeStyle = "rgba(255,255,255,.10)"; c.lineWidth = 1.2;
-      for (let i = 0; i < 14; i++) { c.beginPath(); const y0 = (i / 14) * H;
-        for (let x = 0; x <= W; x += 12) c.lineTo(x, y0 + Math.sin(x * .035 + t * 1.3 + i) * 5 + Math.sin(x * .011 - t * .7 + i * 2) * 7);
-        c.stroke(); }
-      const h = this.halka; c.strokeStyle = "rgba(255,255,255,.95)"; c.lineWidth = 3;
-      c.beginPath(); c.arc(h.x, h.y, h.r, 0, Math.PI * 2); c.stroke();
-      const f = this.f, k = Math.sin(t * 14) * .35; c.save(); c.translate(f.x, f.y); c.rotate(f.a);
-      c.fillStyle = "rgba(20,40,60,.78)"; c.beginPath(); c.ellipse(0, 0, 15, 6.5, 0, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.moveTo(-12, 0); c.lineTo(-24, -7 + k * 8); c.lineTo(-24, 7 + k * 8); c.closePath(); c.fill(); c.restore();
-      this.halkalar.forEach(r => { const s = 1 - r.t / .6;
-        c.strokeStyle = r.iyi ? `rgba(31,224,127,${s})` : `rgba(255,77,94,${s})`;
-        c.lineWidth = 2.5; c.beginPath(); c.arc(r.x, r.y, 8 + r.t * 50, 0, Math.PI * 2); c.stroke(); });
-      if (this.bot) { const n = this.nisan; c.strokeStyle = "#ff3b3b"; c.lineWidth = 2;
-        c.beginPath(); c.arc(n.x, n.y, 10, 0, Math.PI * 2); c.stroke(); }
-    }
-  }
+    return false;
+  };
+  let acc = 0, accT;
+  addEventListener('wheel', e => {
+    if (narrow()) return;
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (canScroll(e.target, d)) return;
+    e.preventDefault();
+    if (lock) return;
+    acc += d; clearTimeout(accT); accT = setTimeout(() => acc = 0, 160);
+    if (Math.abs(acc) > 40) { go(i + (acc > 0 ? 1 : -1)); acc = 0; }
+  }, {passive:false});
+  addEventListener('keydown', e => {
+    if (narrow() || document.body.classList.contains('modal')) return;
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); if (!lock) go(i+1); }
+    if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); if (!lock) go(i-1); }
+    if (e.key === 'Home') go(0); if (e.key === 'End') go(N-1);
+  });
+  let sx = null;
+  addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+  addEventListener('touchend', e => { if (sx === null || narrow()) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); sx = null; });
+  // tarayıcı kendiliğinden kaydırırsa (odak, bul vb.) geri al ve doğru panele geç
+  addEventListener('scroll', () => { if (!narrow() && (scrollX || scrollY)) scrollTo(0, 0); });
+  document.addEventListener('focusin', e => {
+    if (narrow()) return;
+    const p = e.target.closest && e.target.closest('.panel');
+    if (p && panels.indexOf(p) !== i) { scrollTo(0, 0); go(panels.indexOf(p)); }
+  });
+  panels.forEach(p => p.addEventListener('scroll', () => { if (!narrow()) p.scrollLeft = 0; }));
+  addEventListener('resize', () => { if (!narrow()) { track.style.transition = 'none'; go(i, false); requestAnimationFrame(() => track.style.transition = ''); } });
 
-  (() => {
-    const kok = document.getElementById("oyun");
-    if (!kok || !kok.querySelector("canvas").getContext) return;
-    const skor = { sen: { v: 0, d: 0 }, bot: { v: 0, d: 0 } }; let mod = "sen";
-    const ipucu = document.getElementById("ipucu"), dugme = document.getElementById("oyun-mod");
-    const yaz = () => { document.getElementById("skor-sen").textContent = `${skor.sen.v} / ${skor.sen.d}`;
-                        document.getElementById("skor-bot").textContent = `${skor.bot.v} / ${skor.bot.d}`; };
-    const oyun = new Minigame(kok, o => {
-      if (mod === "sen" && !oyun.tiklandi) return;     // hiç oynamayan ziyaretçinin skoru işlemez
-      const s = skor[mod]; s.d++; if (o === "tutuldu") s.v++; yaz();
-      if (mod === "sen" && skor.sen.d >= 3) ipucu.innerHTML = "Fena değil! Şimdi <b>Botu izle</b>'ye bas ve farkı gör.";
+  track.style.transition = 'none'; go(i, false); panels[i].classList.remove('act');
+  requestAnimationFrame(() => track.style.transition = '');
+  addEventListener('ready', () => panels[i].classList.add('act'));
+  if (narrow()) panels.forEach(p => p.classList.add('act'));
+})();
+
+/* ================= DENİZ: ışık huzmeleri + kabarcıklar ================= */
+(() => {
+  const c = document.getElementById('sea'), x = c.getContext('2d');
+  let W, H, bubbles = [], motes = [];
+  const size = () => { W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  for (let k = 0; k < 40; k++) bubbles.push({x:Math.random(), y:Math.random(), r:1+Math.random()*3.5, s:.0006+Math.random()*.0016, w:Math.random()*6});
+  for (let k = 0; k < 70; k++) motes.push({x:Math.random(), y:Math.random(), r:.6+Math.random()*1.4, s:.00012+Math.random()*.0003, p:Math.random()*6});
+  let t = 0;
+  const loop = () => {
+    t += 1;
+    if (document.querySelector('.hero.act') || t < 3) {
+      x.clearRect(0,0,W,H);
+      // ışık huzmeleri
+      for (let k = 0; k < 5; k++) {
+        const cx = W*(0.08 + k*0.11) + Math.sin(t*0.004 + k)*W*0.025;
+        const wd = W*(0.03 + (k%3)*0.015);
+        const g = x.createLinearGradient(0,0,0,H*0.9);
+        const a = 0.05 + 0.035*Math.sin(t*0.01 + k*1.7);
+        g.addColorStop(0, `rgba(150,220,255,${a})`); g.addColorStop(1, 'rgba(150,220,255,0)');
+        x.fillStyle = g;
+        x.beginPath(); x.moveTo(cx - wd*.4, 0); x.lineTo(cx + wd*.4, 0); x.lineTo(cx + wd*2.4, H*0.9); x.lineTo(cx - wd*1.2, H*0.9); x.closePath(); x.fill();
+      }
+      // toz zerreleri
+      motes.forEach(m => { m.y -= m.s; if (m.y < 0) m.y = 1;
+        const xx = (m.x + Math.sin(t*0.003 + m.p)*0.01)*W, yy = m.y*H;
+        x.fillStyle = `rgba(200,235,255,${0.25+0.25*Math.sin(t*0.02+m.p)})`; x.beginPath(); x.arc(xx, yy, m.r*devicePixelRatio, 0, 7); x.fill(); });
+      // kabarcıklar
+      bubbles.forEach(b => { b.y -= b.s; if (b.y < -0.02) { b.y = 1.02; b.x = Math.random()*0.55; }
+        const xx = (b.x + Math.sin(t*0.02 + b.w)*0.004)*W, yy = b.y*H, r = b.r*devicePixelRatio;
+        x.strokeStyle = 'rgba(210,240,255,.45)'; x.lineWidth = 1*devicePixelRatio; x.beginPath(); x.arc(xx, yy, r, 0, 7); x.stroke();
+        x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(xx - r*.35, yy - r*.35, r*.28, 0, 7); x.fill(); });
+    }
+    requestAnimationFrame(loop);
+  };
+  loop();
+})();
+
+/* ================= GÖRÜNTÜLER ================= */
+(() => {
+  const shots = [
+    ['panel.jpg','Ana sayfa','Başlat, durum, istatistik'],
+    ['baliklar.jpg','Balık filtresi','Hangi balık tutulsun'],
+    ['karakter.jpg','Hız ve karakter','Sıra, hız ayarları'],
+    ['mola.jpg','Mola ekranı','Süre ve rastgele sapma'],
+    ['ayarlar.jpg','Ayarlar','Telegram, kısayollar'],
+  ];
+  const stage = document.getElementById('stage'), cap = document.getElementById('scap'), th = document.getElementById('thumbs');
+  const imgs = shots.map(([f,n]) => { const im = new Image(); im.src = IMG + f; im.alt = n; im.loading = 'lazy'; stage.insertBefore(im, cap); return im; });
+  const btns = shots.map(([f,n,d], k) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<img src="${IMG+f}" alt="" loading="lazy"><div><span>${n}</span><small>${d}</small></div>`;
+    b.onclick = () => show(k); th.appendChild(b); return b;
+  });
+  let cur = 0, auto;
+  const show = k => { cur = k; imgs.forEach((im,j) => im.classList.toggle('on', j===k)); btns.forEach((b,j) => b.classList.toggle('on', j===k)); cap.textContent = shots[k][1]; };
+  show(0);
+  auto = setInterval(() => { if (document.querySelector('#goruntuler.act')) show((cur+1) % shots.length); }, 4200);
+  th.addEventListener('click', () => clearInterval(auto), {once:true});
+})();
+
+/* ================= İNDİR: key'li indirme =================
+   Lisans sunucusu key'i kontrol eder (bilgisayar hakkı harcamaz), geçerliyse kurulum linkini verir.
+   Sunucu yalnızca poseidondev.net'ten gelen isteklere cevap verir. */
+const KEY_API = 'https://poseidon-license-api.poseidon-backend.workers.dev/v1/license/download';
+(() => {
+  const m = document.getElementById('dlm'), f = document.getElementById('dlm-f'), k = document.getElementById('dlm-k'),
+        msg = document.getElementById('dlm-msg'), btn = f.querySelector('button');
+  let last = null;
+  const say = (t, c) => { msg.textContent = t; msg.className = 'dlm-msg ' + (c || ''); };
+  const open = e => { e && e.preventDefault(); last = document.activeElement; m.hidden = false; document.body.classList.add('modal'); say(''); k.classList.remove('bad'); setTimeout(() => k.focus(), 50); };
+  const close = () => { m.hidden = true; document.body.classList.remove('modal'); last && last.focus && last.focus({preventScroll:true}); };
+  document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', open));
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+  m.addEventListener('wheel', e => e.stopPropagation());
+  if (location.hash === '#indir') open();
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const key = k.value.trim();
+    if (key.replace(/[\s-]/g, '').length < 25) { k.classList.remove('bad'); void k.offsetWidth; k.classList.add('bad'); return say("Geçerli bir key girin.", 'err'); }
+    if (!KEY_API) return say("İndirme şu an kapalı. @PoseidonDestekBot'a yazın.", 'err');
+    btn.disabled = true; btn.querySelector('span').textContent = 'Kontrol ediliyor…'; say('');
+    try {
+      const r = await fetch(KEY_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ license_key: key }) });
+      const d = await r.json().catch(() => ({}));
+      const url = d.success && d.data && d.data.url;
+      if (r.ok && url) { say('Key geçerli, indirme başlıyor…', 'ok'); location.href = url; }
+      else { k.classList.remove('bad'); void k.offsetWidth; k.classList.add('bad'); say((d.error && d.error.message) || "Key bulunamadı ya da süresi dolmuş.", 'err'); }
+    } catch (_) { say("Sunucuya ulaşılamadı, biraz sonra tekrar deneyin.", 'err'); }
+    btn.disabled = false; btn.querySelector('span').textContent = 'Doğrula ve indir';
+  });
+})();
+
+/* ================= KOSTÜM: sürükleyince dönen 3D kart ================= */
+(() => {
+  const box = document.getElementById('spin3d'), card = document.getElementById('card3d');
+  if (!box) return;
+  let ang = -20, vel = .25, drag = false, lx = 0, lt = 0, idle = true;
+  const draw = () => {
+    card.style.transform = `rotateX(-6deg) rotateY(${ang}deg)`;
+    const a = ((ang % 360) + 360) % 360;
+    card.style.setProperty('--gl', (100 - (a % 180) / 1.8) + '%');
+  };
+  const loop = () => {
+    if (!drag) { ang += vel; vel = idle ? vel + (.25 - vel) * .02 : vel * .95; if (!idle && Math.abs(vel) < .3) idle = true; }
+    draw(); requestAnimationFrame(loop);
+  };
+  box.addEventListener('pointerdown', e => {
+    drag = true; idle = false; lx = e.clientX; lt = performance.now(); vel = 0;
+    box.classList.add('drag', 'used'); box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const now = performance.now(), dx = e.clientX - lx;
+    ang += dx * .6; vel = dx * .6 / Math.max(1, (now - lt) / 16); lx = e.clientX; lt = now;
+  });
+  const up = () => { if (!drag) return; drag = false; box.classList.remove('drag'); vel = Math.max(-18, Math.min(18, vel)); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  ['touchstart', 'touchend'].forEach(t => box.addEventListener(t, e => e.stopPropagation(), {passive:true}));
+  loop();
+})();
+
+/* ================= BOT KARTLARI: eğim + ışık ================= */
+(() => {
+  if (matchMedia('(hover:none)').matches) return;
+  document.querySelectorAll('.bot').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      c.classList.add('tilt');
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*8}deg) translateY(-6px)`;
+      c.style.setProperty('--mx', x*100 + '%'); c.style.setProperty('--my', y*100 + '%');
     });
-    dugme.addEventListener("click", () => {
-      mod = mod === "sen" ? "bot" : "sen"; oyun.bot = mod === "bot"; oyun.yeni();
-      dugme.textContent = mod === "bot" ? "Ben oynayayım" : "Botu izle";
-      ipucu.innerHTML = mod === "bot" ? "Kırmızı nişangâh Poseidon: balığı izler, <b>halkadayken</b> vurur."
-                                      : "Balığa tıkla: <b>halkanın içindeyken</b> sayılır.";
-    });
-    yaz();
-  })();
+    c.addEventListener('mouseleave', () => { c.classList.remove('tilt'); c.style.transform = ''; });
+  });
+})();
+
+/* ================= VİDEO: tıklayınca yükle ================= */
+(() => {
+  const p = document.getElementById('player');
+  p.addEventListener('click', () => {
+    if (p.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + p.dataset.id + '?autoplay=1&rel=0';
+    f.title = 'Poseidon tanıtım videosu';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    p.appendChild(f);
+  });
+})();
+
+/* ================= SSS ================= */
+(() => {
+  const qa = [
+    ['Kurulum ya da ayar sorum var, nereye sorayım?', 'Telegram\'daki @PoseidonDestekBot destek botumuza yazın; kurulum ve ayar sorularını (ör. “3 karakteri sırayla nasıl tuttururum?”) hemen cevaplar. Cevabını bilmediği sorular ve lisans, key, ödeme konuları destek ekibine iletilir.'],
+    ['Diğer kullanıcılarla nerede konuşabilirim?', 'Telegram\'daki Poseidon Topluluk grubumuza katılın. Duyurular konusunda yeni sürümleri paylaşıyoruz; Sohbet ve Av Paylaşımı konularında diğer kullanıcılarla konuşabilir, yakaladıklarınızı paylaşabilirsiniz.'],
+    ['Neler gerekiyor?', 'Windows 10 ya da 11 ve Metin2 istemcisi. Ekstra program kurmanız gerekmez; güncellemeler kendiliğinden indirilip kurulur. Oyun penceresinin 800×600 boyutta ve ekranda görünür olması önerilir.'],
+    ['Key\'i başka bilgisayarda kullanabilir miyim?', 'Evet. Aylık ve 3 aylık pakette bir key en fazla 6 bilgisayarda çalışır; sınırsız paket 1 bilgisayar içindir. Daha fazlası için ikinci bir lisans almanız gerekir. Bilgisayar değiştirirseniz Telegram\'dan yazın.'],
+    ['Güncellemeler ücretli mi?', 'Hayır. Key süreniz boyunca çıkan tüm güncellemeler ücretsizdir ve bot kendini otomatik günceller.'],
+    ['Bot açıkken bilgisayarı kullanabilir miyim?', 'Bot fare ve klavyeyi kullandığı için çalışırken bilgisayarı kullanmamanız önerilir. Duraklat (F8) ile istediğiniz an araya girebilirsiniz.'],
+    ['Hangi bilgiler saklanıyor?', 'Destek ve itirazlar için botun çalışma saatleri, çalışma süresi ve balık sayıları (tutulan, kaçan, geçilen, pişen) bilgisayar adıyla birlikte lisans sunucusunda 6 ay saklanır. Karakter adı, oyun şifresi, sohbet ve ekran görüntüsü lisans sunucusuna gönderilmez.'],
+    ['Ban riski var mı?', 'Evet. Botlar oyunun kullanım şartlarına aykırıdır ve hesabınızın kapatılmasına yol açabilir. Bot riskleri azaltan önlemler içerir, ancak ban olmayacağı garanti edilemez.', 'Kullanım riski tamamen kullanıcıya aittir; ban nedeniyle iade yapılmaz.'],
+    ['İade var mı?', 'Key bilgisayara bağlandıktan sonra iade yapılmaz. Satın almadan önce sorularınızı Telegram\'dan sorabilirsiniz.'],
+  ];
+  const ul = document.getElementById('qs'), ans = document.getElementById('ans');
+  const open = k => {
+    ul.querySelectorAll('button').forEach((b,j) => b.classList.toggle('on', j===k));
+    const [q,a,w] = qa[k];
+    ans.innerHTML = `<h3>${q}</h3><p>${a}</p>` + (w ? `<div class="warn">${w}</div>` : '') + `<p class="help">Cevabını bulamadınız mı? <a href="https://t.me/PoseidonDestekBot">@PoseidonDestekBot</a></p>`;
+    ans.animate([{opacity:0},{opacity:1}], {duration:300, easing:'ease-out'});
+  };
+  qa.forEach(([q,,w], k) => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = q; if (w) b.className = 'w'; b.onclick = () => open(k); li.appendChild(b); ul.appendChild(li); });
+  open(0);
+})();
+
+/* ================= MİNİ OYUN ================= */
+(() => {
+  const cv = document.getElementById('cv'), cx = cv.getContext('2d');
+  const W = cv.width, R = W*0.2, C = W/2;
+  const hitsEl = [...document.querySelectorAll('#hits i')];
+  const msg = document.getElementById('g-msg'), btn = document.getElementById('g-btn');
+  const score = {you:[0,0], bot:[0,0]};
+  let f = {x:C*0.6, y:C*0.7, a:Math.random()*6.28, v:5}, hits = 0, bot = false, wait = 0, rip = [], t = 0;
+  const render = () => { document.getElementById('g-you').textContent = score.you.join(' / '); document.getElementById('g-bot').textContent = score.bot.join(' / '); hitsEl.forEach((h,k) => h.classList.toggle('on', k < hits)); };
+  const inRing = () => Math.hypot(f.x-C, f.y-C) < R;
+  const shot = (px, py, who) => {
+    const s = score[who]; s[1]++;
+    const onFish = Math.hypot(px-f.x, py-f.y) < 56;
+    rip.push({x:px, y:py, r:6, ok:onFish && inRing()});
+    if (onFish && inRing()) { if (++hits >= 3) { s[0]++; hits = 0; msg.textContent = who === 'bot' ? 'Poseidon bir balık tuttu.' : 'Tuttun!'; const a = Math.random()*6.28; f.x = C + Math.cos(a)*W*.32; f.y = C + Math.sin(a)*W*.32; f.v += .15; } }
+    else if (who === 'you') msg.textContent = onFish ? 'Halkanın dışında, sayılmadı.' : 'Iska.';
+    render();
+  };
+  cv.addEventListener('pointerdown', e => { if (bot) return; const b = cv.getBoundingClientRect(), k = W/b.width; shot((e.clientX-b.left)*k, (e.clientY-b.top)*k, 'you'); });
+  btn.onclick = () => { bot = !bot; hits = 0; render(); btn.textContent = bot ? 'Ben oynayayım' : 'Botu izle'; msg.textContent = bot ? 'Poseidon oynuyor…' : 'Balığa tıkla: halkanın içindeyken sayılır.'; };
+  const loop = () => {
+    t++;
+    if (document.querySelector('#dene.act')) {
+      f.a += (Math.random()-.5)*.35; f.x += Math.cos(f.a)*f.v; f.y += Math.sin(f.a)*f.v;
+      const d = Math.hypot(f.x-C, f.y-C), lim = W/2 - 60;
+      if (d > lim) { f.a = Math.atan2(C-f.y, C-f.x) + (Math.random()-.5); f.x = C + (f.x-C)*lim/d; f.y = C + (f.y-C)*lim/d; }
+      if (bot) { if (inRing()) { if (--wait <= 0) { shot(f.x+(Math.random()-.5)*14, f.y+(Math.random()-.5)*14, 'bot'); wait = 9 + Math.random()*10|0; } } else wait = 6; }
+      const g = cx.createRadialGradient(C, C*0.7, 40, C, C, W*0.7); g.addColorStop(0,'#1b7f99'); g.addColorStop(1,'#03141d');
+      cx.fillStyle = g; cx.fillRect(0,0,W,W);
+      cx.globalAlpha = .07; cx.strokeStyle = '#bfefff'; cx.lineWidth = 2;
+      for (let k = 0; k < 9; k++) { cx.beginPath(); for (let xx = 0; xx <= W; xx += 30) { const yy = 70 + k*95 + Math.sin(xx*0.012 + t*0.03 + k)*10; xx ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); }
+      cx.globalAlpha = 1;
+      const on = inRing();
+      cx.save(); cx.shadowColor = on ? '#f4b942' : 'transparent'; cx.shadowBlur = on ? 40 : 0;
+      cx.beginPath(); cx.arc(C, C, R, 0, 7); cx.lineWidth = 7; cx.strokeStyle = on ? '#f4b942' : '#ffffff70'; cx.stroke(); cx.restore();
+      rip = rip.filter(r => (r.r += 3.5) < 70);
+      rip.forEach(r => { cx.globalAlpha = 1 - r.r/70; cx.beginPath(); cx.arc(r.x, r.y, r.r, 0, 7); cx.strokeStyle = r.ok ? '#f4b942' : '#fff'; cx.lineWidth = 3; cx.stroke(); cx.globalAlpha = 1; });
+      cx.save(); cx.translate(f.x, f.y); cx.rotate(f.a); cx.fillStyle = '#020a0e';
+      const wig = Math.sin(t*0.4)*5;
+      cx.beginPath(); cx.ellipse(0, 0, 36, 14, 0, 0, 7); cx.fill();
+      cx.beginPath(); cx.moveTo(-30, 0); cx.lineTo(-54, -15 + wig); cx.lineTo(-54, 15 + wig); cx.fill();
+      cx.restore();
+    }
+    requestAnimationFrame(loop);
+  };
+  render(); loop();
+})();
 </script>
 <script>
-// Başlıktaki sürüm: sabit "poseidon-guncel" kaydındaki paket adından okunur (poseidon-X.Y.Z.zip).
+/* Başlıktaki ve balık kartındaki sürüm, GitHub'daki güncel sürüm kaydından okunur. */
 fetch("https://api.github.com/repos/Aren80/poseidon-surum/releases/tags/poseidon-guncel")
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (d) {
     var m = null;
     (d && d.assets || []).some(function (a) { return (m = /^poseidon-(\d+(?:\.\d+)+)\.zip$/.exec(a.name)); });
-    var el = document.querySelector(".logo small");
-    if (m && el) el.textContent = "v" + m[1];
+    if (!m) return;
+    var a = document.querySelector(".logo small"), b = document.querySelector(".sc-fish .live b");
+    if (a) a.textContent = "v" + m[1];
+    if (b) b.textContent = "v" + m[1];
   })
   .catch(function () {});
 </script>
